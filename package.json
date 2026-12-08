@@ -6,7 +6,7 @@
   "description": "金融知识学习 · Astro + MDX 课程站（自用，本地可跑）",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "node scripts/check-course.mjs && astro build && pagefind --site dist --glob \"courses/*/index.html\"",
     "preview": "astro preview",
     "check": "astro check"
   },

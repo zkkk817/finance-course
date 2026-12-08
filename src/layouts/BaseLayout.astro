@@ -1,29 +1,106 @@
 ---
 import '../styles/global.css';
 import 'katex/dist/katex.min.css';
+import Sidebar from '../components/Sidebar.astro';
+import TableOfContents, { type TocItem } from '../components/TableOfContents.astro';
+import { loadCatalogData } from '../lib/courses';
 import { SITE_AS_OF, SITE_NAME } from '../lib/site';
 
-interface Props {
-  title: string;
+interface FrontmatterProps {
+  title?: string;
   description?: string;
-  /** 页脚日期：课程页优先取快照日期，无快照时取内容校核日 */
   asOf?: string;
 }
 
+interface Props {
+  title?: string;
+  description?: string;
+  reviewedOn?: string;
+  observationPeriod?: string;
+  activeModuleId?: number;
+  activeModuleSlug?: string;
+  activeCourseEntryId?: string;
+  toc?: TocItem[];
+  wideLayout?: boolean;
+  showReadingProgress?: boolean;
+  mobileCrumbGroup?: string;
+  mobileCrumbCurrent?: string;
+  frontmatter?: FrontmatterProps;
+}
+
 const {
-  title,
-  description = '一个可以每天读 20 分钟的金融课程站：一课一个主概念、一次自测、一条进度。',
-  asOf = SITE_AS_OF,
+  title: directTitle,
+  description: directDescription,
+  reviewedOn: directReviewedOn,
+  observationPeriod,
+  activeModuleId,
+  activeModuleSlug,
+  activeCourseEntryId,
+  toc = [],
+  wideLayout = false,
+  showReadingProgress = false,
+  mobileCrumbGroup,
+  mobileCrumbCurrent,
+  frontmatter,
 } = Astro.props;
 
+const title = directTitle ?? frontmatter?.title ?? SITE_NAME;
+const description =
+  directDescription ??
+  frontmatter?.description ??
+  '系统学习金融与股票知识的文档站：72 课知识大纲、一课一概念、数据快照与课后自测。';
+const reviewedOn = directReviewedOn ?? frontmatter?.asOf;
+
 const pageTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`;
+const footerDate = observationPeriod ?? reviewedOn ?? SITE_AS_OF;
+const footerDateLabel = observationPeriod ? '数据观测期' : reviewedOn ? '内容校核日' : '站点校核日';
+
+const catalog = await loadCatalogData();
+const introCourseIdsJson = JSON.stringify(catalog.introCourseIds);
+const introCourseRefsJson = JSON.stringify(
+  catalog.introPath.map((item) => ({ id: item.id, title: item.title, url: item.url })),
+).replace(/</g, '\\u003c');
+
+const currentPath = Astro.url.pathname;
+const hasToc = toc.length > 0;
+const crumbGroup = mobileCrumbGroup ?? '课程大纲';
+const crumbCurrent = mobileCrumbCurrent ?? title;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark" data-sidebar="expanded">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var t = localStorage.getItem('fqs:theme:v1');
+          root.dataset.theme = t === 'light' || t === 'dark' ? t : 'dark';
+        } catch (e) {
+          root.dataset.theme = 'dark';
+        }
+        try {
+          var s = localStorage.getItem('fqs:sidebar:v1');
+          root.dataset.sidebar = s === 'collapsed' || s === 'expanded' ? s : 'expanded';
+        } catch (e) {
+          root.dataset.sidebar = 'expanded';
+        }
+      })();
+    </script>
+    <style is:inline>
+      html[data-theme='dark'] {
+        color-scheme: dark;
+        background-color: #0b0b0c;
+        color: #d4d4d8;
+      }
+      html[data-theme='light'] {
+        color-scheme: light;
+        background-color: #ffffff;
+        color: #27272a;
+      }
+    </style>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -32,33 +109,176 @@ const pageTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`;
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
 
-    <header class="site-header" data-pagefind-ignore>
+    <header class="site-header" data-pagefind-ignore="all">
       <div class="site-header__inner">
-        <a class="brand" href="/">
-          <span class="brand__mark" aria-hidden="true">￥</span>
-          <span class="brand__text">{SITE_NAME}</span>
-        </a>
-        <nav class="site-nav" aria-label="主导航">
-          <a href="/">课程地图</a>
-          <a href="/review/">错题本</a>
-          <a href="/search/">搜索</a>
-        </nav>
+        <div class="site-header__left">
+          <button
+            type="button"
+            class="icon-btn sidebar-collapse-btn"
+            data-sidebar-collapse
+            aria-label="收起课程大纲"
+            title="收起课程大纲"
+          >
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <line x1="7.5" y1="3.5" x2="7.5" y2="16.5" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+
+          <a class="brand" href="/">
+            <span class="brand__text">{SITE_NAME}</span>
+          </a>
+
+          <nav class="site-nav" aria-label="主导航">
+            <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>课程地图</a>
+            <a href="/#intro-path">入门路径</a>
+          </nav>
+        </div>
+
+        <div class="site-header__right">
+          <a
+            class="header-action header-action--search"
+            href="/search/"
+            aria-label="全站搜索"
+            title="全站搜索 (Ctrl/⌘+K)"
+            aria-current={currentPath === '/search/' ? 'page' : undefined}
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span class="header-action__label">搜索</span>
+            <kbd class="header-action__kbd" aria-hidden="true">⌘K</kbd>
+          </a>
+
+          <a
+            class="header-action"
+            href="/review/"
+            aria-label="错题本"
+            title="错题本"
+            aria-current={currentPath === '/review/' ? 'page' : undefined}
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path
+                d="M4.5 3.5h9a2 2 0 0 1 2 2v11H6a1.5 1.5 0 0 0-1.5 1.5V3.5z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+              <path d="M7.5 7.5h5M7.5 10.5h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span class="header-action__label">错题本</span>
+            <span class="header-badge" data-review-badge hidden>0</span>
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn theme-toggle-btn"
+            data-theme-toggle
+            aria-label="切换为浅色模式"
+            title="切换为浅色模式"
+          >
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path
+                d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path
+                d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <div class="mobile-crumbbar" data-pagefind-ignore="all">
+        <button
+          type="button"
+          class="mobile-crumbbar__trigger"
+          data-drawer-open
+          aria-expanded="false"
+          aria-controls="doc-sidebar"
+        >
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="mobile-crumbbar__text">
+            <span class="mobile-crumbbar__group">{crumbGroup}</span>
+            <span class="mobile-crumbbar__sep" aria-hidden="true">&gt;</span>
+            <span class="mobile-crumbbar__current">{crumbCurrent}</span>
+          </span>
+        </button>
+      </div>
+
+      {showReadingProgress && (
+        <div class="reading-progress" data-reading-progress aria-hidden="true">
+          <span class="reading-progress__bar" data-reading-progress-bar></span>
+        </div>
+      )}
     </header>
 
-    <main id="main" class="site-main">
-      <slot />
-    </main>
+    <div class="drawer-backdrop" data-drawer-backdrop hidden data-pagefind-ignore="all"></div>
 
-    <footer class="site-footer" data-pagefind-ignore>
-      <p class="site-footer__date">页脚日期：<time datetime={asOf}>{asOf}</time></p>
-      <p class="site-footer__note">
-        本页为个人学习笔记，数据截至页脚标注日期。案例仅用于说明方法，不构成任何买卖建议。文中判断可能错，请以原始披露为准。
-      </p>
-      <p class="site-footer__links">
-        <a href="/components/">组件示例（KaTeX / Chart）</a>
-      </p>
-    </footer>
+    <div class:list={['doc-shell', hasToc ? 'doc-shell--with-toc' : 'doc-shell--no-toc', wideLayout && 'doc-shell--wide']}>
+      <aside
+        id="doc-sidebar"
+        class="doc-sidebar"
+        data-sidebar-panel
+        aria-label="课程大纲侧栏"
+        data-pagefind-ignore="all"
+      >
+        <div class="doc-sidebar__mobile-bar">
+          <span class="doc-sidebar__mobile-title">课程大纲</span>
+          <button type="button" class="icon-btn" data-drawer-close aria-label="关闭课程大纲">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <Sidebar
+          modules={catalog.modules}
+          activeModuleId={activeModuleId}
+          activeModuleSlug={activeModuleSlug}
+          activeCourseEntryId={activeCourseEntryId}
+        />
+      </aside>
+
+      <div class="doc-main-column">
+        <main id="main" class="doc-content">
+          <slot />
+        </main>
+
+        <footer class="site-footer" data-pagefind-ignore="all">
+          <p class="site-footer__date">
+            {footerDateLabel}：<time datetime={footerDate}>{footerDate}</time>
+          </p>
+          <p class="site-footer__note">
+            本页为个人学习笔记。案例仅用于说明方法，不构成任何买卖建议。文中判断可能错，请以原始披露为准。
+          </p>
+          <p class="site-footer__links">
+            <a href="/">课程地图</a>
+            <span aria-hidden="true">·</span>
+            <a href="/components/">组件示例（KaTeX / Chart）</a>
+          </p>
+        </footer>
+      </div>
+
+      {hasToc && <TableOfContents items={toc} />}
+    </div>
+
+    <script type="application/json" id="intro-path-ids" is:inline set:html={introCourseIdsJson}></script>
+    <script type="application/json" id="intro-path-refs" is:inline set:html={introCourseRefsJson}></script>
 
     <script>
       import { initSite } from '../scripts/site';

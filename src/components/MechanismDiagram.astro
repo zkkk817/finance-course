@@ -1,0 +1,228 @@
+---
+export type DiagramKind = 'nonfarm' | 'policy-transmission' | 'financial-statements';
+
+interface Props {
+  kind: DiagramKind;
+}
+
+interface DiagramMeta {
+  title: string;
+  caption: string;
+  ariaLabel: string;
+  width: number;
+  height: number;
+}
+
+const META: Record<DiagramKind, DiagramMeta> = {
+  nonfarm: {
+    title: '非农预期差与多资产传导链',
+    caption: '纯教学机制图解：资产反应取决于预期差、当时通胀背景与主导渠道，不构成投资建议。',
+    ariaLabel: '非农预期差、美联储利率预期与债股汇金传导关系机制图',
+    width: 840,
+    height: 360,
+  },
+  'policy-transmission': {
+    title: '货币政策五渠道传导机制',
+    caption: '纯教学机制图解：五条渠道时滞各异且常互相抵消，需逐条跟踪中间变量与否证信号，不构成投资建议。',
+    ariaLabel: '货币政策五渠道（利率、信贷、资产价格、汇率、预期）传导机制图',
+    width: 880,
+    height: 416,
+  },
+  'financial-statements': {
+    title: '三张财务报表核心勾稽关系',
+    caption: '纯教学机制图解：权责发生制利润经营运资本与资本开支调节后，才能与资产负债表、现金流量表互相印证。',
+    ariaLabel: '利润表、资产负债表与现金流量表勾稽关系机制图',
+    width: 880,
+    height: 386,
+  },
+};
+
+const { kind } = Astro.props;
+const meta = META[kind];
+if (!meta) {
+  throw new Error(`<MechanismDiagram> 不支持的 kind：「${String(kind)}」`);
+}
+---
+
+<figure class="diagram" data-diagram={kind} data-pagefind-ignore="all">
+  <div class="diagram__head">
+    <span class="diagram__kicker">机制图解</span>
+    <span class="diagram__title">{meta.title}</span>
+  </div>
+
+  <div class="diagram__scroll">
+    <svg
+      class="diagram__svg"
+      viewBox={`0 0 ${meta.width} ${meta.height}`}
+      role="img"
+      aria-label={meta.ariaLabel}
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <title>{meta.title}</title>
+      <defs>
+        <marker id={`arrow-${kind}`} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" class="diagram__arrow-head" />
+        </marker>
+        <marker id={`arrow-warn-${kind}`} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" class="diagram__arrow-head--warn" />
+        </marker>
+      </defs>
+
+      {kind === 'nonfarm' && (
+        <g>
+          {/* Step 1: 就业报告口径核对 */}
+          <rect x="20" y="34" width="180" height="114" rx="10" class="diagram__node diagram__node--surface" />
+          <text x="110" y="60" class="diagram__node-title" text-anchor="middle">1. 就业报告核对</text>
+          <text x="110" y="83" class="diagram__node-text" text-anchor="middle">CES 非农岗位 vs 一致预期</text>
+          <text x="110" y="103" class="diagram__node-text" text-anchor="middle">CPS 失业率 + 参与率</text>
+          <text x="110" y="123" class="diagram__node-muted" text-anchor="middle">区分初值 / 修订 / 时薪结构</text>
+
+          {/* Step 2: 政策路径再定价 */}
+          <rect x="242" y="42" width="176" height="98" rx="10" class="diagram__node diagram__node--accent" />
+          <text x="330" y="70" class="diagram__node-title" text-anchor="middle">2. 利率路径预期</text>
+          <text x="330" y="93" class="diagram__node-text" text-anchor="middle">美联储双重使命评估</text>
+          <text x="330" y="114" class="diagram__node-muted" text-anchor="middle">加息 / 降息概率重定价</text>
+
+          {/* Step 3: 核心金融枢纽 */}
+          <rect x="460" y="42" width="144" height="98" rx="10" class="diagram__node diagram__node--surface" />
+          <text x="532" y="70" class="diagram__node-title" text-anchor="middle">3. 利率与溢价枢纽</text>
+          <text x="532" y="93" class="diagram__node-text" text-anchor="middle">美债名义 / 实际利率</text>
+          <text x="532" y="114" class="diagram__node-muted" text-anchor="middle">期限溢价 + 风险偏好</text>
+
+          <line x1="200" y1="91" x2="240" y2="91" class="diagram__line" marker-end={`url(#arrow-${kind})`} />
+          <line x1="418" y1="91" x2="458" y2="91" class="diagram__line" marker-end={`url(#arrow-${kind})`} />
+
+          {/* Step 4: 四资产分支（垂直列 + 双向条件说明） */}
+          <path d="M 604 91 L 626 91 L 626 52 L 642 52" class="diagram__line" fill="none" marker-end={`url(#arrow-${kind})`} />
+          <path d="M 604 91 L 626 91 L 626 130 L 642 130" class="diagram__line" fill="none" marker-end={`url(#arrow-${kind})`} />
+          <path d="M 604 91 L 626 91 L 626 208 L 642 208" class="diagram__line" fill="none" marker-end={`url(#arrow-${kind})`} />
+          <path d="M 604 91 L 626 91 L 626 286 L 642 286" class="diagram__line" fill="none" marker-end={`url(#arrow-${kind})`} />
+
+          <rect x="644" y="20" width="156" height="64" rx="8" class="diagram__node diagram__node--surface" />
+          <text x="722" y="44" class="diagram__node-title" text-anchor="middle">债券（价格 vs 收益率）</text>
+          <text x="722" y="66" class="diagram__node-muted" text-anchor="middle">折现率升则债券承压</text>
+
+          <rect x="644" y="98" width="156" height="64" rx="8" class="diagram__node diagram__node--surface" />
+          <text x="722" y="122" class="diagram__node-title" text-anchor="middle">股票（双渠道角力）</text>
+          <text x="722" y="144" class="diagram__node-muted" text-anchor="middle">盈利改善 vs 折现率抬升</text>
+
+          <rect x="644" y="176" width="156" height="64" rx="8" class="diagram__node diagram__node--surface" />
+          <text x="722" y="200" class="diagram__node-title" text-anchor="middle">美元（相对强弱）</text>
+          <text x="722" y="222" class="diagram__node-muted" text-anchor="middle">看相对利差与全球增长差</text>
+
+          <rect x="644" y="254" width="156" height="64" rx="8" class="diagram__node diagram__node--surface" />
+          <text x="722" y="278" class="diagram__node-title" text-anchor="middle">黄金（成本 vs 避险）</text>
+          <text x="722" y="300" class="diagram__node-muted" text-anchor="middle">实际利率升压制，避险托底</text>
+
+          {/* 实体经济长周期回传与否证 */}
+          <rect x="20" y="204" width="584" height="114" rx="10" class="diagram__node diagram__node--dashed" />
+          <text x="312" y="232" class="diagram__node-title" text-anchor="middle">三周期校验与否证回路（防止只背单一固定方向）</text>
+          <text x="312" y="258" class="diagram__node-text" text-anchor="middle">短期 1–5 日：预期差与仓位拥挤度  ·  中期 1–2 季：消费、薪资与盈利是否兑现</text>
+          <text x="312" y="282" class="diagram__node-text" text-anchor="middle">长期 1–3 年：生产率、劳动力供给与通胀中枢  ·  若后续数据或联储表述背离 → 推翻重估</text>
+          <path d="M 330 204 L 330 144" class="diagram__line diagram__line--warn" fill="none" stroke-dasharray="5 4" marker-end={`url(#arrow-warn-${kind})`} />
+          <text x="342" y="182" class="diagram__edge-label">新数据持续修正预期</text>
+        </g>
+      )}
+
+      {kind === 'policy-transmission' && (
+        <g>
+          {/* 左侧起点 */}
+          <rect x="16" y="128" width="144" height="122" rx="10" class="diagram__node diagram__node--accent" />
+          <text x="88" y="164" class="diagram__node-title" text-anchor="middle">货币政策操作</text>
+          <text x="88" y="188" class="diagram__node-text" text-anchor="middle">政策利率 · OMO</text>
+          <text x="88" y="209" class="diagram__node-text" text-anchor="middle">降准 / MLF / QE</text>
+          <text x="88" y="232" class="diagram__node-muted" text-anchor="middle">改变流动性与指引</text>
+
+          {/* 中间 5 条平行渠道（加宽至 460px，文字完全安全居中内嵌） */}
+          <rect x="206" y="20" width="460" height="58" rx="8" class="diagram__node diagram__node--surface" />
+          <text x="222" y="45" class="diagram__node-title">① 利率渠道</text>
+          <text x="330" y="45" class="diagram__node-text">短端资金利率 → 国债曲线与 LPR 重定价 → 实际利率</text>
+          <text x="222" y="65" class="diagram__node-muted">观察点：DR007 / SOFR、贷款加权利率；时滞受固定利率合同占比影响</text>
+
+          <rect x="206" y="90" width="460" height="58" rx="8" class="diagram__node diagram__node--surface" />
+          <text x="222" y="115" class="diagram__node-title">② 信贷渠道</text>
+          <text x="330" y="115" class="diagram__node-text">银行资本与准备金 + 借款人抵押物估值 → 授信可得性</text>
+          <text x="222" y="135" class="diagram__node-muted">观察点：社融分项、信用利差、贷款标准（银行间宽松≠企业能借到）</text>
+
+          <rect x="206" y="160" width="460" height="58" rx="8" class="diagram__node diagram__node--surface" />
+          <text x="222" y="185" class="diagram__node-title">③ 资产价格渠道</text>
+          <text x="352" y="185" class="diagram__node-text">无风险利率与风险溢价 → 股债地产估值与托宾 Q</text>
+          <text x="222" y="205" class="diagram__node-muted">观察点：长久期资产折现分母 vs 危机期风险溢价反向抬升</text>
+
+          <rect x="206" y="230" width="460" height="58" rx="8" class="diagram__node diagram__node--surface" />
+          <text x="222" y="255" class="diagram__node-title">④ 汇率渠道</text>
+          <text x="330" y="255" class="diagram__node-text">相对利差 → 跨境资本与汇率 → 净出口与进口成本</text>
+          <text x="222" y="275" class="diagram__node-muted">观察点：美元指数 / 人民币汇率、外币负债与企业套保成本</text>
+
+          <rect x="206" y="300" width="460" height="58" rx="8" class="diagram__node diagram__node--surface" />
+          <text x="222" y="325" class="diagram__node-title">⑤ 预期渠道</text>
+          <text x="330" y="325" class="diagram__node-text">前瞻指引与政策反应函数 → 通胀锚定与提前定价</text>
+          <text x="222" y="345" class="diagram__node-muted">观察点：短期 1–5 日预期差主导；若预期失锚，传导效果可能反转</text>
+
+          {/* 右侧终点 */}
+          <rect x="708" y="128" width="156" height="122" rx="10" class="diagram__node diagram__node--accent" />
+          <text x="786" y="164" class="diagram__node-title" text-anchor="middle">实体与资产结果</text>
+          <text x="786" y="188" class="diagram__node-text" text-anchor="middle">消费 · 投资 · 就业</text>
+          <text x="786" y="209" class="diagram__node-text" text-anchor="middle">盈利 · 通胀 · 估值</text>
+          <text x="786" y="232" class="diagram__node-muted" text-anchor="middle">中长期靠硬数据验证</text>
+
+          {/* 连接线：左 -> 中 -> 右 */}
+          {[49, 119, 189, 259, 329].map((cy) => (
+            <g>
+              <path d={`M 160 189 L 183 189 L 183 ${cy} L 204 ${cy}`} class="diagram__line" fill="none" marker-end={`url(#arrow-${kind})`} />
+              <path d={`M 666 ${cy} L 687 ${cy} L 687 189 L 706 ${189}`} class="diagram__line" fill="none" marker-end={`url(#arrow-${kind})`} />
+            </g>
+          ))}
+
+          {/* 底部反馈线 */}
+          <path d="M 786 250 L 786 390 L 88 390 L 88 253" class="diagram__line diagram__line--warn" fill="none" stroke-dasharray="6 4" marker-end={`url(#arrow-warn-${kind})`} />
+          <rect x="276" y="376" width="320" height="26" rx="6" class="diagram__badge-bg" />
+          <text x="436" y="393" class="diagram__edge-label" text-anchor="middle">反向反馈：资产下跌压缩抵押物，或通胀反弹倒逼紧缩</text>
+        </g>
+      )}
+
+      {kind === 'financial-statements' && (
+        <g>
+          {/* 左上：利润表 */}
+          <rect x="20" y="26" width="380" height="134" rx="10" class="diagram__node diagram__node--surface" />
+          <text x="210" y="54" class="diagram__node-title" text-anchor="middle">利润表（期间经营成绩 · 权责发生制）</text>
+          <text x="38" y="84" class="diagram__node-text">营业收入 − 成本费用 − 折旧摊销 − 利息税费 ＝ 净利润</text>
+          <text x="38" y="108" class="diagram__node-muted">关键注意：赊销确认收入但未收现金；折旧是非现金费用</text>
+          <text x="38" y="132" class="diagram__node-muted">需剔除一次性处置、公允价值波动与关联交易失真</text>
+
+          {/* 右上：现金流量表 */}
+          <rect x="480" y="26" width="380" height="134" rx="10" class="diagram__node diagram__node--surface" />
+          <text x="670" y="54" class="diagram__node-title" text-anchor="middle">现金流量表（期间资金流水 · 收付实现）</text>
+          <text x="498" y="84" class="diagram__node-text">① 经营现金流 ＝ 净利润 + 折旧摊销 − 营运资本净增加</text>
+          <text x="498" y="108" class="diagram__node-text">② 投资现金流（资本开支/处置） · ③ 融资现金流（借还/分红）</text>
+          <text x="498" y="132" class="diagram__node-muted">三类净额相加 + 汇率影响 ＝ 期末与期初现金之差</text>
+
+          {/* 底部全宽：资产负债表 */}
+          <rect x="20" y="226" width="840" height="130" rx="10" class="diagram__node diagram__node--accent" />
+          <text x="440" y="256" class="diagram__node-title" text-anchor="middle">资产负债表（期末时点快照：资产 ＝ 负债 ＋ 所有者权益）</text>
+          <text x="44" y="286" class="diagram__node-text">左栏 · 资产：货币资金（期初+现金净额） · 应收/存货（营运资本） · 固定资产/使用权资产（+资本开支 −折旧）</text>
+          <text x="44" y="312" class="diagram__node-text">右栏 · 负债与权益：有息债务/应付/租赁负债  ＋  实收资本 ＋ 留存收益（+净利润 −现金分红）</text>
+          <text x="44" y="336" class="diagram__node-muted">红旗校验：附注、合并报表范围变动、受限现金与表外担保可改变主表账面印象</text>
+
+          {/* 勾稽连线 1：利润表 -> 现金流（间接法） */}
+          <line x1="400" y1="84" x2="477" y2="84" class="diagram__line" marker-end={`url(#arrow-${kind})`} />
+          <text x="440" y="72" class="diagram__edge-label" text-anchor="middle">间接法调节</text>
+
+          {/* 勾稽连线 2：利润表 -> 资产负债表留存收益 */}
+          <line x1="210" y1="160" x2="210" y2="223" class="diagram__line" marker-end={`url(#arrow-${kind})`} />
+          <text x="220" y="196" class="diagram__edge-label">净利润（减分红）→ 留存收益</text>
+
+          {/* 勾稽连线 3：现金流量表 -> 资产负债表货币资金 & 债务 */}
+          <line x1="670" y1="160" x2="670" y2="223" class="diagram__line" marker-end={`url(#arrow-${kind})`} />
+          <text x="660" y="196" class="diagram__edge-label" text-anchor="end">现金净变动 → 货币资金；借还 → 负债</text>
+
+          {/* 勾稽连线 4：营运资本约束 */}
+          <line x1="440" y1="226" x2="440" y2="114" class="diagram__line diagram__line--warn" stroke-dasharray="5 4" marker-end={`url(#arrow-warn-${kind})`} />
+          <text x="440" y="176" class="diagram__edge-label" text-anchor="middle">营运资本与折旧桥</text>
+        </g>
+      )}
+    </svg>
+  </div>
+
+  <figcaption class="diagram__caption">{meta.caption}</figcaption>
+</figure>

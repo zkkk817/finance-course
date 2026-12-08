@@ -1,0 +1,60 @@
+---
+export type SandboxKind = 'compound-pv' | 'leverage' | 'fund-dca' | 'options-payoff' | 'dcf';
+
+interface Props {
+  kind: SandboxKind;
+}
+
+interface SandboxMeta {
+  title: string;
+  subtitle: string;
+}
+
+const META: Record<SandboxKind, SandboxMeta> = {
+  'compound-pv': {
+    title: '复利与现值计算器',
+    subtitle: '对比单利与复利的长期积累差异，并按折现率计算未来同等金额的今日现值。',
+  },
+  leverage: {
+    title: '杠杆与强平模拟器',
+    subtitle: '模拟标的涨跌幅如何通过名义敞口放大权益波动，并实时测算维持保证金强平触发线。',
+  },
+  'fund-dca': {
+    title: '基金定投与费率复利对比计算器',
+    subtitle: '以 0.20% 低费率指数基线作参照，直观测算长期定投中不同年费率造成的复利侵蚀。',
+  },
+  'options-payoff': {
+    title: '期权到期损益交互图',
+    subtitle: '切换看涨/看跌与买方/卖方视角，观察权利金、行权价如何决定到期净损益与盈亏平衡点。',
+  },
+  dcf: {
+    title: 'DCF 估值敏感性滑块',
+    subtitle: '沿用本课 5 年期假设算例，调节 WACC 折现率与永续增长率 g，实时观察终值占比与每股价值变化。',
+  },
+};
+
+const { kind } = Astro.props;
+const meta = META[kind];
+if (!meta) {
+  throw new Error(`<InteractiveSandbox> 不支持的 kind：「${String(kind)}」`);
+}
+---
+
+<section class="sandbox" data-sandbox={kind} data-pagefind-ignore="all" aria-label={meta.title}>
+  <div class="sandbox__head">
+    <div class="sandbox__title-wrap">
+      <span class="sandbox__kicker">交互沙盒 · 纯教学算例</span>
+      <h4 class="sandbox__title">{meta.title}</h4>
+      <p class="sandbox__subtitle">{meta.subtitle}</p>
+    </div>
+    <button type="button" class="sandbox__reset" data-sandbox-reset>重置默认</button>
+  </div>
+
+  <div class="sandbox__body" data-sandbox-body>
+    <p class="sandbox__noscript">交互计算器需要浏览器启用 JavaScript。</p>
+  </div>
+
+  <p class="sandbox__disclaimer">
+    纯教学交互算例，所有参数与计算结果仅用于理解金融机制，不构成任何投资建议或收益承诺。
+  </p>
+</section>

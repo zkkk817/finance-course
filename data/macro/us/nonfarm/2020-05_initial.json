@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "MACRO:US:nonfarm:2020-05_initial",
+  "generated_at": "2026-12-05T06:55:00Z",
+  "market": "US",
+  "symbol": "NFP",
+  "name": "The Employment Situation — May 2020 (Initial Release)",
+  "period": {
+    "label": "2020-05",
+    "start": "2020-05-01",
+    "end": "2020-05-31",
+    "report_type": "macro"
+  },
+  "metrics": {
+    "2020-05.nonfarm_payrolls_change": {
+      "label": "2020 年 5 月非农就业净增（初值）",
+      "value": 2509,
+      "unit": "千人",
+      "period": "2020-05",
+      "as_of": "2020-06-05",
+      "source": "BLS",
+      "source_url": "https://www.bls.gov/news.release/archives/empsit_06052020.htm",
+      "retrieved_at": "2026-12-05T06:55:00Z",
+      "definition": "nonfarm_payrolls_change",
+      "kind": "reported",
+      "note": "BLS《The Employment Situation — May 2020》初值发布，季调；后续修订见 2020-07-02 发布的 6 月报告，不覆盖初值标签"
+    },
+    "2020-05.unemployment_rate": {
+      "label": "2020 年 5 月美国失业率（初值）",
+      "value": 13.3,
+      "unit": "%",
+      "period": "2020-05",
+      "as_of": "2020-06-05",
+      "source": "BLS",
+      "source_url": "https://www.bls.gov/news.release/archives/empsit_06052020.htm",
+      "retrieved_at": "2026-12-05T06:55:00Z",
+      "definition": "unemployment_rate",
+      "kind": "reported",
+      "note": "BLS 住户调查（CPS）U-3 失业率初值，季调"
+    },
+    "2020-05.labor_force_participation_rate": {
+      "label": "2020 年 5 月美国劳动参与率（初值）",
+      "value": 60.8,
+      "unit": "%",
+      "period": "2020-05",
+      "as_of": "2020-06-05",
+      "source": "BLS",
+      "source_url": "https://www.bls.gov/news.release/archives/empsit_06052020.htm",
+      "retrieved_at": "2026-12-05T06:55:00Z",
+      "definition": "labor_force_participation_rate",
+      "kind": "reported",
+      "note": "BLS 住户调查（CPS）劳动参与率初值，季调"
+    }
+  },
+  "lineage": [
+    {
+      "source": "BLS",
+      "url": "https://www.bls.gov/news.release/archives/empsit_06052020.htm",
+      "retrieved_at": "2026-12-05T06:55:00Z"
+    }
+  ]
+}

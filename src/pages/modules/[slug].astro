@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadCatalogData, type ResolvedModule } from '../../lib/courses';
+
+export async function getStaticPaths() {
+  const catalog = await loadCatalogData();
+  return catalog.modules.map((mod) => ({
+    params: { slug: mod.slug },
+    props: { mod },
+  }));
+}
+
+interface Props {
+  mod: ResolvedModule;
+}
+
+const { mod } = Astro.props;
+const catalog = await loadCatalogData();
+const modIndex = catalog.modules.findIndex((item) => item.id === mod.id);
+const prevMod = modIndex > 0 ? catalog.modules[modIndex - 1] : undefined;
+const nextMod = modIndex >= 0 && modIndex < catalog.modules.length - 1 ? catalog.modules[modIndex + 1] : undefined;
+---
+
+<BaseLayout
+  title={`M${mod.id} ${mod.title}`}
+  description={`模块 M${mod.id}（${mod.title}）：共 ${mod.totalCount} 课，已上线 ${mod.publishedCount} 课。`}
+  activeModuleId={mod.id}
+  activeModuleSlug={mod.slug}
+  wideLayout={true}
+  mobileCrumbGroup={`M${mod.id} ${mod.title}`}
+  mobileCrumbCurrent="模块概览"
+>
+  <nav class="breadcrumb" data-pagefind-ignore="all" aria-label="面包屑">
+    <a href="/">课程地图</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">M{mod.id} · {mod.title}</span>
+  </nav>
+
+  <header class="module-hero">
+    <div class="module-hero__eyebrow-row">
+      <p class="eyebrow">模块 M{mod.id}</p>
+      <span class="module-hero__count">{mod.publishedCount}/{mod.totalCount} 课已上线</span>
+    </div>
+    <h1>{mod.title}</h1>
+
+    <div class="module-meta-grid">
+      <section class="callout" aria-labelledby="module-objectives-title">
+        <h2 id="module-objectives-title" class="callout__title">模块目标</h2>
+        <ul class="module-objectives">
+          {mod.objectives.map((objective) => <li>{objective}</li>)}
+        </ul>
+      </section>
+
+      <section class="callout" aria-labelledby="module-prereq-title">
+        <h2 id="module-prereq-title" class="callout__title">推荐先修模块</h2>
+        {mod.recommendedModules.length > 0 ? (
+          <>
+            <ul class="module-prereqs">
+              {mod.recommendedModules.map((rec) => (
+                <li>
+                  <a href={rec.url}>M{rec.id} · {rec.title}</a>
+                </li>
+              ))}
+            </ul>
+            <p class="module-prereqs__note">仅作学习顺序建议，不限制直接阅读本模块。</p>
+          </>
+        ) : (
+          <p class="module-prereqs__note">本模块无需先修基础，可直接作为起点开始阅读。</p>
+        )}
+      </section>
+    </div>
+  </header>
+
+  <section class="module-lessons" aria-labelledby="module-lessons-heading">
+    <div class="section-head">
+      <h2 id="module-lessons-heading">本模块课表（{mod.totalCount} 课）</h2>
+      {mod.publishedCount === 0 && (
+        <p class="section-head__hint">本模块正文正在按计划编写，当前展示完整规划大纲。</p>
+      )}
+    </div>
+
+    <ol class="lesson-rows">
+      {mod.lessons.map((lesson) =>
+        lesson.status === 'published' ? (
+          <li class="lesson-row lesson-row--published">
+            <a class="lesson-row__link" href={lesson.url}>
+              <div class="lesson-row__main">
+                <span class="lesson-row__id">{lesson.id}</span>
+                <div class="lesson-row__body">
+                  <span class="lesson-row__title">{lesson.title}</span>
+                  <span class="lesson-row__concept">
+                    主概念：{lesson.course.data.concept} · 约 {lesson.course.data.minutes} 分钟
+                  </span>
+                </div>
+              </div>
+              <div class="lesson-row__tags">
+                <span class="priority-tag">{lesson.priority}</span>
+                <span class="status-badge" data-course-status data-course-id={lesson.id} data-state="todo">
+                  未读
+                </span>
+              </div>
+            </a>
+          </li>
+        ) : (
+          <li class="lesson-row lesson-row--planned">
+            <div class="lesson-row__static">
+              <div class="lesson-row__main">
+                <span class="lesson-row__id">{lesson.id}</span>
+                <div class="lesson-row__body">
+                  <span class="lesson-row__title">{lesson.title}</span>
+                </div>
+              </div>
+              <div class="lesson-row__tags">
+                <span class="priority-tag">{lesson.priority}</span>
+                <span class="planned-badge">规划中</span>
+              </div>
+            </div>
+          </li>
+        ),
+      )}
+    </ol>
+  </section>
+
+  <nav class="pager" data-pagefind-ignore="all" aria-label="模块导航">
+    {prevMod ? (
+      <a class="pager__link" href={prevMod.url}>
+        <span class="pager__label">上一模块</span>
+        <strong>M{prevMod.id} · {prevMod.title}</strong>
+      </a>
+    ) : (
+      <span class="pager__placeholder">已经是第一个模块</span>
+    )}
+    {nextMod ? (
+      <a class="pager__link pager__link--next" href={nextMod.url}>
+        <span class="pager__label">下一模块</span>
+        <strong>M{nextMod.id} · {nextMod.title}</strong>
+      </a>
+    ) : (
+      <span class="pager__placeholder">已经是最后一个模块</span>
+    )}
+  </nav>
+</BaseLayout>

@@ -1,16 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { courseUrl, loadCourses } from '../lib/courses';
+import { loadCatalogData } from '../lib/courses';
 
-const courses = await loadCourses();
+const catalog = await loadCatalogData();
+const firstIntro = catalog.introPath[0];
 const courseMapJson = JSON.stringify(
-  courses.map((course) => ({ id: course.data.id, title: course.data.title, url: courseUrl(course) })),
+  catalog.publishedLessons.map((lesson) => ({ id: lesson.id, title: lesson.title, url: lesson.url })),
 ).replace(/</g, '\\u003c');
 ---
 
-<BaseLayout title="错题本">
+<BaseLayout
+  title="错题本"
+  mobileCrumbGroup="学习工具"
+  mobileCrumbCurrent="错题本"
+>
   <section class="page-head">
-    <p class="eyebrow">只存在这台设备的浏览器里</p>
+    <p class="eyebrow">本地记录 · 仅保存在当前浏览器</p>
     <h1>错题本</h1>
     <p class="lede">
       答错的自测题会自动收在这里，按课聚合。可以逐题标记「已掌握」，也可以一次清空（需要点两次确认）。
@@ -19,7 +24,17 @@ const courseMapJson = JSON.stringify(
   </section>
 
   <div class="review" data-review-root>
-    <p class="empty" data-review-empty>错题本还是空的。<a href="/">去课程地图</a> 做几道自测题吧。</p>
+    <div class="empty-state" data-review-empty>
+      <p>暂无错题。</p>
+      <div class="empty-state__actions">
+        {firstIntro && (
+          <a class="button" href={firstIntro.url} data-intro-cta>
+            返回当前进度课程
+          </a>
+        )}
+        <a class="button button--ghost" href="/">返回课程地图</a>
+      </div>
+    </div>
     <div data-review-list></div>
   </div>
 

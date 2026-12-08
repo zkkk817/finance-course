@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": 0,
+      "slug": "m0",
+      "title": "学习导航与金融体系",
+      "objectives": [
+        "识别事实、观点和投资风险边界",
+        "理解资金如何流经金融机构与市场"
+      ],
+      "recommendedModuleIds": [],
+      "lessons": [
+        {
+          "id": "0-1",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "0-1-guide"
+        },
+        {
+          "id": "0-2",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "0-2-money-flow"
+        },
+        {
+          "id": "0-3",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "0-3-system-map"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "slug": "m1",
+      "title": "金融基础：货币、时间与风险",
+      "objectives": [
+        "区分货币、利率和通胀",
+        "理解现值、风险、杠杆、流动性与信用"
+      ],
+      "recommendedModuleIds": [
+        0
+      ],
+      "lessons": [
+        {
+          "id": "1-1",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "1-1-money"
+        },
+        {
+          "id": "1-2",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "1-2-interest"
+        },
+        {
+          "id": "1-3",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "1-3-compound-pv"
+        },
+        {
+          "id": "1-4",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "1-4-inflation"
+        },
+        {
+          "id": "1-5",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "1-5-risk-return"
+        },
+        {
+          "id": "1-6",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "1-6-leverage"
+        },
+        {
+          "id": "1-7",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "1-7-liquidity-credit"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "m2",
+      "title": "核心金融品种与关键指标",
+      "objectives": [
+        "区分主要金融品种的收益来源和风险",
+        "读懂股票、债券、基金与期货的常用指标"
+      ],
+      "recommendedModuleIds": [
+        1
+      ],
+      "lessons": [
+        {
+          "id": "2-1",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "2-1-stock"
+        },
+        {
+          "id": "2-2",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "2-2-bond"
+        },
+        {
+          "id": "2-3",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "2-3-fund"
+        },
+        {
+          "id": "2-4",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "2-4-index-etf"
+        },
+        {
+          "id": "2-5",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "2-5-dividend"
+        },
+        {
+          "id": "2-6",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "2-6-convertible-bond"
+        },
+        {
+          "id": "2-7",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "2-7-rules"
+        },
+        {
+          "id": "2-8",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "2-8-orders-costs"
+        },
+        {
+          "id": "2-9",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "2-9-stock-metrics"
+        },
+        {
+          "id": "2-10",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "2-10-bond-metrics"
+        },
+        {
+          "id": "2-11",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "2-11-credit-bond"
+        },
+        {
+          "id": "2-12",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "2-12-fund-metrics"
+        },
+        {
+          "id": "2-13",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "2-13-fund-eval"
+        },
+        {
+          "id": "2-14",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "2-14-futures"
+        },
+        {
+          "id": "2-15",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "2-15-futures-metrics"
+        },
+        {
+          "id": "2-16",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "2-16-futures-apps"
+        },
+        {
+          "id": "2-17",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "2-17-options"
+        },
+        {
+          "id": "2-18",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "2-18-fx-quotes"
+        },
+        {
+          "id": "2-19",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "2-19-gold-commodities"
+        },
+        {
+          "id": "2-20",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "2-20-reits-cash"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "m3",
+      "title": "盘面数据与技术分析边界",
+      "objectives": [
+        "读懂基础盘面数据和常用技术指标",
+        "识别技术分析的失效条件"
+      ],
+      "recommendedModuleIds": [
+        2
+      ],
+      "lessons": [
+        {
+          "id": "3-0",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "3-0-ta-boundaries"
+        },
+        {
+          "id": "3-1",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "3-1-kline"
+        },
+        {
+          "id": "3-2",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "3-2-volume"
+        },
+        {
+          "id": "3-3",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "3-3-trend-levels"
+        },
+        {
+          "id": "3-4",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "3-4-moving-averages"
+        },
+        {
+          "id": "3-5",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "3-5-macd"
+        },
+        {
+          "id": "3-6",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "3-6-oscillators-bands"
+        },
+        {
+          "id": "3-7",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "3-7-orderbook-tape"
+        },
+        {
+          "id": "3-8",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "3-8-strategy-validation"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "m4",
+      "title": "宏观经济、政策与关键数据",
+      "objectives": [
+        "区分宏观数据、政策工具和传导机制",
+        "从数据口径、预期差和时滞理解宏观变化"
+      ],
+      "recommendedModuleIds": [
+        1
+      ],
+      "lessons": [
+        {
+          "id": "4-1",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-1-gdp-growth"
+        },
+        {
+          "id": "4-2",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "4-2-high-freq-growth"
+        },
+        {
+          "id": "4-3",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-3-pmi-cycle"
+        },
+        {
+          "id": "4-4",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-4-inflation-metrics"
+        },
+        {
+          "id": "4-5",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-5-nonfarm"
+        },
+        {
+          "id": "4-6",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-6-credit-m2"
+        },
+        {
+          "id": "4-7",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-7-yield-curve"
+        },
+        {
+          "id": "4-8",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-8-pboc-tools"
+        },
+        {
+          "id": "4-9",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-9-fed-tools"
+        },
+        {
+          "id": "4-10",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-10-policy-transmission"
+        },
+        {
+          "id": "4-11",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-11-fiscal-policy"
+        },
+        {
+          "id": "4-12",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "4-12-china-fiscal-policy"
+        },
+        {
+          "id": "4-13",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "4-13-fx-bop"
+        },
+        {
+          "id": "4-14",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "4-14-usd-cycle"
+        },
+        {
+          "id": "4-15",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-15-policy-event-map"
+        },
+        {
+          "id": "4-16",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "4-16-macro-dashboard"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "m5",
+      "title": "风险、组合与决策",
+      "objectives": [
+        "识别决策偏差并记录判断",
+        "理解风险度量、分散配置与再平衡"
+      ],
+      "recommendedModuleIds": [
+        1,
+        2
+      ],
+      "lessons": [
+        {
+          "id": "5-1",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "5-1-behavioral-bias"
+        },
+        {
+          "id": "5-2",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "5-2-risk"
+        },
+        {
+          "id": "5-3",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "5-3-journal"
+        },
+        {
+          "id": "5-4",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "5-4-risk-metrics"
+        },
+        {
+          "id": "5-5",
+          "priority": "P0",
+          "status": "published",
+          "entryId": "5-5-diversification"
+        },
+        {
+          "id": "5-6",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "5-6-asset-allocation"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "m6",
+      "title": "公司、财报与估值",
+      "objectives": [
+        "理解商业模式、财务报表和现金流",
+        "区分相对估值与现金流折现的假设和边界"
+      ],
+      "recommendedModuleIds": [
+        1,
+        2
+      ],
+      "lessons": [
+        {
+          "id": "6-1",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "6-1-business-model"
+        },
+        {
+          "id": "6-2",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "6-2-financial-statements"
+        },
+        {
+          "id": "6-3",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "6-3-earnings-quality"
+        },
+        {
+          "id": "6-4",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "6-4-cashflow-solvency"
+        },
+        {
+          "id": "6-5",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "6-5-dupont-roe"
+        },
+        {
+          "id": "6-6",
+          "priority": "P1",
+          "status": "published",
+          "entryId": "6-6-relative-valuation"
+        },
+        {
+          "id": "6-7",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "6-7-dcf"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "m7",
+      "title": "综合案例与实战复盘",
+      "objectives": [
+        "用公司与宏观案例连接概念、指标与传导链",
+        "用决策日志回顾判断与执行"
+      ],
+      "recommendedModuleIds": [
+        4,
+        5,
+        6
+      ],
+      "lessons": [
+        {
+          "id": "7-1",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "7-1-company-case"
+        },
+        {
+          "id": "7-2",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "7-2-us-macro-case"
+        },
+        {
+          "id": "7-3",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "7-3-china-policy-case"
+        },
+        {
+          "id": "7-4",
+          "priority": "P2",
+          "status": "published",
+          "entryId": "7-4-loss-attribution"
+        }
+      ]
+    }
+  ],
+  "introPath": [
+    "0-2",
+    "1-1",
+    "1-2",
+    "1-4",
+    "2-1",
+    "2-2",
+    "2-5",
+    "2-7",
+    "3-1",
+    "3-2",
+    "5-2",
+    "5-3"
+  ]
+}

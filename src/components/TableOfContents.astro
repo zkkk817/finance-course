@@ -1,0 +1,30 @@
+---
+export interface TocItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  items: TocItem[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <aside class="doc-toc" aria-label="本课目录" data-pagefind-ignore="all">
+    <div class="doc-toc__inner">
+      <p class="doc-toc__title">本课目录</p>
+      <ul class="doc-toc__list" data-toc-list>
+        {items.map((item) => (
+          <li class={item.depth >= 3 ? 'doc-toc__item doc-toc__item--sub' : 'doc-toc__item'}>
+            <a class="doc-toc__link" href={`#${item.slug}`} data-toc-link={item.slug}>
+              {item.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </aside>
+)}

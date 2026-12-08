@@ -1,0 +1,94 @@
+---
+import type { ResolvedModule } from '../lib/courses';
+
+interface Props {
+  modules: ResolvedModule[];
+  activeModuleId?: number;
+  activeModuleSlug?: string;
+  activeCourseEntryId?: string;
+}
+
+const { modules, activeModuleId, activeModuleSlug, activeCourseEntryId } = Astro.props;
+---
+
+<nav class="outline-nav" aria-label="课程大纲" data-pagefind-ignore="all">
+  <div class="outline-nav__header">
+    <span class="outline-nav__title">课程大纲</span>
+    <span class="outline-nav__summary">72 课 · M0–M7</span>
+  </div>
+
+  <ul class="outline-groups">
+    {modules.map((mod) => {
+      const isExpanded = activeModuleId === mod.id;
+      const isCurrentModule = activeModuleSlug === mod.slug && !activeCourseEntryId;
+      const groupId = `sidebar-group-${mod.slug}`;
+      return (
+        <li class="outline-group" data-outline-group={mod.slug}>
+          <div class="outline-group__head">
+            <a
+              class="outline-group__link"
+              href={mod.url}
+              aria-current={isCurrentModule ? 'page' : undefined}
+            >
+              <span class="outline-group__label">M{mod.id} {mod.title}</span>
+              <span class="outline-group__count" aria-label={`已上线 ${mod.publishedCount} 课，共 ${mod.totalCount} 课`}>
+                {mod.publishedCount}/{mod.totalCount}
+              </span>
+            </a>
+            <button
+              type="button"
+              class="outline-group__toggle"
+              data-outline-toggle={mod.slug}
+              aria-expanded={isExpanded ? 'true' : 'false'}
+              aria-controls={groupId}
+              aria-label={`展开或折叠 M${mod.id} ${mod.title}`}
+            >
+              <svg class="outline-group__chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path
+                  d="M6 4l4 4-4 4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <ul class="outline-lessons" id={groupId} hidden={!isExpanded}>
+            {mod.lessons.map((lesson) =>
+              lesson.status === 'published' ? (
+                <li class="outline-lesson">
+                  <a
+                    class="sidebar-item is-published"
+                    href={lesson.url}
+                    aria-current={activeCourseEntryId === lesson.entryId ? 'page' : undefined}
+                    data-sidebar-course={lesson.id}
+                  >
+                    <span class="sidebar-item__title">
+                      <span class="sidebar-item__id">{lesson.id}</span>
+                      <span>{lesson.title}</span>
+                    </span>
+                    <span class="sidebar-item__done" data-sidebar-done={lesson.id} hidden>
+                      <span aria-hidden="true">✓</span>
+                      <span class="sr-only">已读完</span>
+                    </span>
+                  </a>
+                </li>
+              ) : (
+                <li class="sidebar-item is-planned">
+                  <span class="sidebar-item__title">
+                    <span class="sidebar-item__id">{lesson.id}</span>
+                    <span>{lesson.title}</span>
+                  </span>
+                  <span class="sidebar-item__badge">规划中</span>
+                </li>
+              ),
+            )}
+          </ul>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

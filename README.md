@@ -1,88 +1,121 @@
-# 金融知识学习 · 课程站（Astro + MDX）
+# 金融知识学习
 
-一个自用的金融课程阅读站：一课一个 MDX 文件，`npm run dev` 就能在浏览器里读、做自测、记进度。
-没有账号、没有数据库、没有服务端；构建产物是纯静态文件。
+> 一套写给普通人的中文金融课。72 课，一课 20 多分钟，从「钱是怎么流动的」一路讲到「怎么给一家公司估值」。
 
-当前进度：**0-2、1-1、1-2 三课正文已上站**，其余 9 课是占位（frontmatter 齐全、可通过 zod 校验），
-点进去显示「本课正文待交付」。
+打开行情软件，满屏数字和缩写，每个字都认识，连起来却不知道在说什么；刷到一条财经新闻，「社融」「降准」「非农」都眼熟，却说不清它跟自己的钱包有什么关系。这个站最早就是为了解决这件事——从一份给自己看的笔记，慢慢补成了 72 课。
+
+它不想做成教科书。每课只讲一个概念：先用人话讲一遍，再给一个生活里的类比，然后老实交代「这个类比在哪里会失效」，配一段标了时点的历史案例，最后用三道小题确认你是真读懂了，而不是看过了。
+
+技术上它很轻。纯静态站，没有账号、没有数据库、没有服务端，构建出来就是一堆 HTML。阅读进度、错题和主题偏好只存在你自己的浏览器里，不上传，也不同步。
 
 ---
 
-## 1. 三条命令跑起来
+## 它长什么样
 
-环境要求：Node.js **≥ 22.23.4**（Astro 7 的要求），npm ≥ 9.6。
+- 左边是 M0–M7 的课程大纲，可以一键收起，手机上收进抽屉。
+- 中间是正文。行宽和字号按长文阅读调过，1366px 的小窗和 1920px 的大屏都不会拉成一条线。
+- 右边是这一页的目录，跟着滚动高亮。
+- 默认黑底白字，右上角可以切浅色；页面顶部有一条阅读进度条。
+- 每课固定七段：引言 → 核心概念 → 直觉类比 → 历史案例 → 常见误区 → 课后自测 → 本课小结。顺序写死，构建时会检查。
+
+## 它能帮你做什么
+
+**读课。** 八个模块、72 课，按「认得东西 → 看懂盘 → 读懂大势 → 进阶」四个阶段排。想从头开始，首页有一条 12 课的最短路径；只想补某一块，直接跳模块。
+
+**做自测。** 每课 3 道单选，选完立刻判正误、给解析。答错的题自动进错题本，按课归好；回看时答对一题就能标记「已掌握」，也可以整个清空（要点两次确认）。全站 216 道题。
+
+**动手试。** 1-3 复利与现值、1-6 杠杆与强平、2-12 基金费率侵蚀、2-17 期权到期损益、6-7 DCF 5×5 敏感性矩阵，各有一个纯前端计算器，拖滑块即时重算，不联网。
+
+**看结构。** 4-5 的非农传导链、4-10 的货币政策五渠道、6-2 的三张报表勾稽，各配了一张响应式 SVG 机制图。
+
+**搜一下。** 构建时会给 72 课建一份中文全文索引，`Ctrl + K`（Mac 上 `⌘ + K`）直接跳到搜索框。
+
+---
+
+## 课程地图
+
+| 模块 | 讲什么 | 课数 |
+| --- | --- | ---: |
+| M0 学习导航与金融体系 | 先分清事实、观点和风险边界，再看资金怎么在银行、券商、基金、保险和清算之间转 | 3 |
+| M1 金融基础 | 货币、利率、复利、通胀、风险、杠杆、流动性与信用 | 7 |
+| M2 核心金融品种 | 股票、债券、基金、指数 ETF、可转债、期货、期权、外汇、黄金、REITs 和交易规则 | 20 |
+| M3 盘面与技术分析边界 | K 线、量价、趋势、均线、MACD、RSI/KDJ/布林带、盘口，最后讲策略验证和过拟合 | 9 |
+| M4 宏观、政策与数据 | GDP、PMI、CPI/PPI、社融、非农、收益率曲线、中美货币政策工具、财政、汇率与美元周期 | 16 |
+| M5 风险、组合与决策 | 行为偏差、仓位、决策日志、风险度量、分散与再平衡 | 6 |
+| M6 公司与估值 | 商业模式、三张报表、利润质量、现金流、杜邦分析、相对估值与 DCF | 7 |
+| M7 综合案例 | 公司研究、美国宏观、中国政策、亏损归因 | 4 |
+
+加起来正好 72 课，没有占位页。
+
+## 12 课入门路径
+
+首页那条最短路径，适合第一次打开时先跑一遍：
+
+| 课号 | 这一课在回答什么 |
+| --- | --- |
+| 0-2 | 钱从谁手里流到谁手里？ |
+| 1-1 | 钱是什么，谁在决定印多少？ |
+| 1-2 | 借钱为什么必须付利息？ |
+| 1-4 | 钱为什么会变毛？ |
+| 2-1 | 买股票，你买的到底是什么？ |
+| 2-2 | 国债为什么被叫「无风险利率」？ |
+| 2-5 | 分红是不是「白给的钱」？ |
+| 2-7 | A 股和美股，规则差在哪？ |
+| 3-1 | 一根 K 线里藏了什么？ |
+| 3-2 | 成交量在说什么？ |
+| 5-2 | 你到底能亏多少？ |
+| 5-3 | 怎么记录一个判断？ |
+
+---
+
+## 本地跑起来
+
+需要 Node.js **≥ 22.23.4** 和 npm **≥ 9.6**；想跑数据校验的话，再装一个 Python **≥ 3.12**。
 
 ```bash
 npm ci
-npm run build      # 先 astro build，再用 Pagefind 生成搜索索引
+npm run dev        # 边改边看：http://localhost:4321
+```
+
+想验证搜索和最终产物，用构建：
+
+```bash
+npm run build      # 先校验课程，再 astro build，最后生成 Pagefind 索引
 npm run preview    # http://localhost:4321
 ```
 
-- `npm run dev` 用于编辑时预览。 `npm run check` 运行 TypeScript 和 Astro 文件检查。
-- 如果构建报 `EPERM ... AppData\Roaming\astro\Config`，说明当前环境不允许 Astro 写遥测配置，
-  先设置环境变量 `ASTRO_TELEMETRY_DISABLED=1` 再跑命令即可。
+几个容易踩的坑：
 
-## 2. 目录结构
+- `dev` 模式不生成搜索索引，`/search/` 会提示要先构建。搜索请用 `build + preview` 验证。
+- 构建报 `EPERM ... astro\Config`，是当前环境不允许 Astro 写遥测配置，先设 `ASTRO_TELEMETRY_DISABLED=1` 再跑。
+- Windows 上如果中文日志变成乱码，换 PowerShell 7 或 Git Bash，别用 5.1 的控制台。
 
-```
-src/
-  content.config.ts          # 内容集合 + zod schema（契约在这里执行）
-  content/courses/*.mdx      # 一课一个文件，文件名 = <课号>-<slug>.mdx
-  components/Quiz.astro      # 唯一的内容组件：自测题
-  components/Chart.astro     # 折线 / 柱状图，构建期渲染成 SVG
-  layouts/BaseLayout.astro   # 全站布局：导航、页脚、客户端脚本入口
-  lib/courses.ts             # 读取课程 + 跨文件校验（课号/order 唯一且连续）
-  lib/site.ts                # 模块名、阶段名、页脚默认日期
-  pages/index.astro          # 首页 = 课程地图
-  pages/courses/[...id].astro# 课程页（面包屑、7 块正文、上一课/下一课）
-  pages/review.astro         # 错题本
-  pages/search.astro         # Pagefind 搜索
-  pages/components.mdx       # KaTeX / Chart 组件示例页（/components/）
-  scripts/site.ts            # 唯一客户端脚本：进度、判分、错题本、搜索挂载
-  styles/global.css          # 全站样式（含 360px 移动端与深色模式）
-public/favicon.svg
-data/                        # TRIT-35 原始 JSON 快照，构建时按课程选取字段
-```
+## 目录结构
 
-## 3. 内容契约（不要自己发明字段）
-
-`src/content.config.ts` 用 `z.strictObject` 校验 frontmatter：**少字段、类型不对、多写字段都会让 `npm run build` 失败**。
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| `id` | string | 课号，形如 `1-1`，全局唯一 |
-| `title` | string | 标题（就是一个问题） |
-| `module` | number | 模块号 0–7 |
-| `stage` | number | 学习阶段 1–4 |
-| `order` | number | 全课程唯一排序，必须从 1 连续；决定上一课/下一课 |
-| `concept` | string | 唯一主概念 |
-| `minutes` | number | 预计阅读分钟 |
-| `case` | string | 历史案例名 |
-| `us_compare` | boolean | 是否含美股对照 |
-| `as_of` | string | 内容校核日，`YYYY-MM-DD` |
-| `sources` | string[] | 至少一条公开来源 |
-
-正文只用固定二级标题表示 7 块，顺序不可变：
-
-```
-## 入口 → ## 人话解释 → ## 类比（内含 ### 这个类比在哪里失效）
-→ ## 历史案例（内含可选的 ### 美股对照）
-→ ## 你可能想错的三件事 → ## 自测 → ## 一句话记住
+```text
+.
+├── astro.config.mjs               # Astro 配置：MDX、KaTeX、Callout 插件
+├── data/                          # 课程里用到的数据快照（JSON，带来源和观测期）
+├── scripts/
+│   ├── check-course.mjs           # 课程门禁：目录、七节顺序、Quiz ID、汉字数
+│   └── verify_course_data.py      # 数据门禁：快照值、来源域名、页脚日期
+└── src/
+    ├── content/courses/*.mdx      # 72 课正文，一课一个文件
+    ├── data/course-catalog.json   # M0–M7 目录与 12 课入门路径
+    ├── components/                # Quiz、Chart、交互计算器、机制图、侧栏、页内目录
+    ├── layouts/BaseLayout.astro   # 顶栏、三栏骨架、阅读进度条、页脚
+    ├── pages/                     # 首页、模块页、课程页、错题本、搜索
+    ├── scripts/                   # 主题、侧栏、TOC、进度、判分、搜索的前端脚本
+    └── styles/global.css          # 深色默认 + 浅色主题的样式变量
 ```
 
-页脚不在内容文件里写，由 `src/layouts/BaseLayout.astro` 统一渲染。
+## 想加一课，或者改一课
 
-## 4. 怎么加一课
+正文就是 Markdown，放在 `src/content/courses/`，文件名按 `<课号>-<slug>.mdx` 来。开头 11 个字段必须写全：`id`、`title`、`module`、`stage`、`order`、`concept`、`minutes`、`case`、`us_compare`、`as_of`、`sources`。
 
-1. 在 `src/content/courses/` 新建 `<课号>-<slug>.mdx`，把上面 11 个字段填全；
-2. 正文按 7 块写，自测题用 3 个 `<Quiz>`（见下）；
-3. `order` 取当前最大 order + 1（构建会检查连续性和唯一性）；
-4. 把文件里「本课正文待交付」那段替换掉，`npm run dev` 打开对应页面检查。
+少一个、写错类型、多写一个，`npm run build` 都会直接失败——这是故意的，免得某一课悄悄缺字段。`order` 要全站唯一且从 1 连续，它决定上一课/下一课的顺序。
 
-占位文件判断规则：正文里没有 `## 入口` 就视为占位，课程页显示「本课正文待交付」并隐藏进度/错题按钮。
-占位文件的 frontmatter 也必须能过 schema，所以新增占位时先把字段填全。
-
-### `<Quiz>` 用法
+正文的七个小节顺序不能变，自测题固定用三个 `<Quiz>`：
 
 ```mdx
 <Quiz
@@ -94,73 +127,60 @@ data/                        # TRIT-35 原始 JSON 快照，构建时按课程�
 />
 ```
 
-- `id` 必须是 `<课号>-q1/q2/q3`，错题本按这个 id 去重；
-- `answer` 是正确选项的 0 基下标；
-- 构建时会校验 `id` 格式与 `answer` 是否越界；`options` 数量不限，A–H。
-- 课程页统一提供 `Quiz` 组件，MDX 可直接使用。
+`id` 必须是 `<课号>-q1/q2/q3`，错题本按它去重；`answer` 是正确选项的下标，从 0 开始。
 
-### `<Chart>` 用法
+页脚不放正文里，由布局层统一渲染；需要公式用 `$...$` / `$$...$$`，需要图用 `<Chart>`，需要交互就用 `<InteractiveSandbox>`。
 
-```mdx
-import Chart from '../../components/Chart.astro';
+## 提交前跑这四项
 
-<Chart
-  spec={{
-    type: 'line',
-    title: '你的图表标题',
-    labels: ['2022', '2023', '2024'],
-    series: [{ name: '序列名', values: [1, 2, 3] }],
-    unit: '%',
-  }}
-/>
+改完内容和样式，在仓库根目录依次跑下面的命令，任何一项没过都先别提交：
+
+```bash
+node scripts/check-course.mjs                   # 课程结构：目录、七节顺序、Quiz ID、1500–2500 汉字
+npm run check                                   # astro check + TypeScript 严格检查
+npm run build                                   # 84 页静态构建 + Pagefind 中文索引（72 课）
+python scripts/verify_course_data.py . --strict # 数据快照、来源、页脚日期严格核验
 ```
 
-只支持 `line` 与 `bar`；`values` 长度必须和 `labels` 一致，否则构建报错。
-图表在构建期渲染成纯 SVG，不加载图表库；以后若要换成 ECharts，只改 `Chart.astro`。
+跑通时终端里大概会看到：
 
-### 数学公式
+- `RESULT catalog_total=72 published=72 planned=0 mdx=72 failures=0`
+- `0 errors, 0 warnings, 0 hints`
+- `84 page(s) built`，Pagefind `Indexed 72 pages`
+- `RESULT courses=72 errors=0 warnings=0 strict=True exit=0`
 
-`remark-math` + `rehype-katex` 已接好（Astro 7 需要显式把 `markdown.processor` 切回 `unified`，见 `astro.config.mjs`）：
+## 数字从哪来
 
-- 行内：`$PV = \frac{FV}{(1+r)^n}$`
-- 块级：`$$ ... $$`
+课上出现的宏观和公司数字都放在 `data/` 下，是一份份带来源和观测期的快照，不做实时抓取。页脚会分别标注「数据观测期」或「内容校核日」；没有可靠来源的指标宁可写「未接入」，也不拿 0 或者拍脑袋的估计值凑数。
 
-示例页：`/components/`。
+改了数据记得重跑：
 
-## 5. 进度、错题本与搜索
+```bash
+python scripts/verify_course_data.py . --strict
+```
 
-- 进度：`localStorage` 键 `fqs:progress:v1`，结构 `{ completed: { "0-2": 时间戳 } }`；
-  课程页「标记已读完」，首页读 `x/12` 与每课状态同步。
-- 错题本：键 `fqs:wrongbook:v1`，答错自动写入，`/review/` 按课聚合，可逐题「标记已掌握」，
-  清空需要在 5 秒内点两次确认。
-- 搜索：`npm run build` 末尾执行 `pagefind --site dist`，索引在 `dist/pagefind/`；
-  页面 `lang="zh-CN"`，Pagefind 扩展版会对中文分词，标题与正文关键词都能命中。
-  `npm run dev` 没有索引，`/search/` 会显示提示；用 `npm run build && npm run preview` 验证搜索。
-- 数据只存在当前浏览器，换设备不同步（按 TRIT-31 的 D1 决策，不做后端）。
+## 用了什么
 
-## 6. 验收对照（TRIT-55 的 12 项）
+| | |
+| --- | --- |
+| 框架 | Astro 7（静态输出）+ MDX，一课一个文件 |
+| 公式 | KaTeX，构建期渲染成静态 HTML |
+| 搜索 | Pagefind，构建期生成中文索引，不依赖服务端 |
+| 交互 | 原生 TypeScript + SVG，没有前端框架，也没有图表库 |
+| 校验 | zod 严格校验 frontmatter，两个脚本守着内容与数据 |
 
-| # | 验收项 | 位置 / 演示方式 |
-| --- | --- | --- |
-| 1 | Astro + MDX + TS 严格模式；dev/build/preview 三条命令 | `package.json`、`tsconfig.json`；三条命令均已跑通 |
-| 2 | 内容集合 + zod schema，字段缺失构建失败 | `src/content.config.ts`；删掉 `minutes` 后构建报 `InvalidContentEntryDataError` |
-| 3 | 首页课程地图：按模块分组、按 order 排序、总进度 | `/` |
-| 4 | 课程页 7 块正文、上一课/下一课、面包屑 | `/courses/0-2-money-flow/` |
-| 5 | `<Quiz>` 即时判分 + 解析；答错写错题本；底部「待复习 n 题」 | 0-2 课底部「自测」 |
-| 6 | `/review/` 按课聚合、标记已掌握、清空二次确认 | `/review/` |
-| 7 | 进度存 localStorage，首页与课程页同步 | 课程页「标记已读完」后回首页 |
-| 8 | KaTeX（行内 + 块级）与 `<Chart>`（折线 + 柱状） | `/components/` |
-| 9 | Pagefind 构建后索引，`/search/` 可中文命中 | `npm run build && npm run preview` → `/search/` 搜「降准」 |
-| 10 | 页脚在布局层统一渲染 | `BaseLayout.astro` |
-| 11 | 360px 无横向滚动；正文 ≥ 16px；行宽 ≤ 72 字符 | 浏览器检查：360/768/1280 三档均无横向滚动，正文 19.1px / 68 字符 |
-| 12 | `git init` + 首次提交；README；zip | 本仓库提交 + `finance-course-site.zip` |
+## 已知边界
 
-## 7. 已知限制（有意为之）
+- 只在 Windows 上的 Chrome 实测过，Firefox、Safari 和真机还没覆盖。
+- 进度、错题、主题只存在本机浏览器，换设备不同步——这是有意的，短期不打算加账号和后端。
+- 不做实时行情、Level-2 和需要登录的数据源。
+- 没做 SEO、多语言和访问统计。
+- 仓库还没放开源许可证。在补上之前，请当作「可以读、可以本地跑」的个人项目，别直接商用或二次分发。
 
-- 不部署到公网，`npm run preview` 本地读；
-- 不做账号 / 数据库 / 云同步；换设备进度丢失是可接受的；
-- 不做 SEO、分享卡片、多语言、埋点；
-- 其余 9 课待内容方交付。替换时沿用骨架的 1–12 排序；
-- 搜索用 Pagefind 默认 UI，构建日志会有一条「可改用 Component UI」的提示（不影响功能）。
+## 免责声明
 
-课末「数据快照」展示 0-2 的全国 CPI 同比和 1-1 的中国 M2 同比。观测月份见指标名称，`as_of` 沿用 TRIT-35 原字段。社融、CPI 分项及 1-2 的利率等缺项标「未接入」。贵州茅台与 Apple 的公司快照随源码保留，当前三课未引用。
+这里的所有内容——课程、算例、历史案例、机制图——都只是学习材料，用来练习怎么把一个金融问题拆开看，**不构成任何投资建议**，也不承诺收益。真金白银的决定请以官方披露为准，并自己承担风险。
+
+## 最后
+
+这个站一开始只是给自己整理的一份金融笔记，后来一节一节补成了现在这样。如果它恰好也帮到了你，欢迎提 issue 说说哪里讲得不对、哪里还缺；内容以「能读懂」为准，不以「显得专业」为准。

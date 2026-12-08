@@ -1,75 +1,104 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { courseUrl, isPlaceholder, loadCourses, type Course } from '../lib/courses';
-import { MODULES, STAGES } from '../lib/site';
+import { loadCatalogData } from '../lib/courses';
 
-const courses = await loadCourses();
-const total = courses.length;
-
-const groups = new Map<number, Course[]>();
-for (const course of courses) {
-  const list = groups.get(course.data.module) ?? [];
-  list.push(course);
-  groups.set(course.data.module, list);
-}
-const modules = [...groups.entries()].sort(([a], [b]) => a - b);
-const firstCourse = courses[0];
+const catalog = await loadCatalogData();
+const totalLessons = catalog.allLessons.length;
+const publishedCount = catalog.publishedLessons.length;
+const introTotal = catalog.introPath.length;
+const firstIntro = catalog.introPath[0];
 ---
 
-<BaseLayout title="课程地图">
+<BaseLayout
+  title="课程地图"
+  wideLayout={true}
+  mobileCrumbGroup="金融知识学习"
+  mobileCrumbCurrent="课程地图"
+>
   <section class="hero">
-    <p class="eyebrow">最短可用路径 · {total} 课 · 每课约 20 分钟</p>
+    <p class="eyebrow">M0–M7 知识大纲 · 共 {totalLessons} 课 · 已上线 {publishedCount} 课</p>
     <h1>课程地图</h1>
     <p class="lede">
-      按模块分组、按学习顺序排列。每课只讲一个主概念，读完做 3 道自测；答错的题会进错题本。
-      进度只存在这台设备的浏览器里。
+      以文档结构组织金融与股票知识。每课聚焦一个核心概念，配历史案例、数据快照与 3 道课后自测；学习进度与错题仅保存在当前设备的浏览器中。
     </p>
+  </section>
+
+  <section id="intro-path" class="intro-panel" aria-labelledby="intro-path-heading">
+    <div class="intro-panel__head">
+      <div>
+        <p class="eyebrow">推荐起点 · {introTotal} 课最短可用路径</p>
+        <h2 id="intro-path-heading">12 课入门路径</h2>
+      </div>
+      <div class="intro-panel__cta-wrap">
+        {firstIntro && (
+          <a class="button" href={firstIntro.url} data-intro-cta>
+            从第 {firstIntro.id} 课开始
+          </a>
+        )}
+      </div>
+    </div>
 
     <div class="progress">
       <p class="progress__text">
-        已读完 <strong data-progress-counter data-total={total}>0/{total}</strong> 课
+        入门进度 <strong data-intro-progress-counter data-total={introTotal}>0/{introTotal}</strong> 课
       </p>
       <div class="progress__track" role="presentation">
-        <span class="progress__bar" data-progress-bar data-total={total}></span>
+        <span class="progress__bar" data-intro-progress-bar data-total={introTotal}></span>
       </div>
-      {firstCourse && <a class="button" href={courseUrl(firstCourse)}>从第 {firstCourse.data.id} 课开始</a>}
+      <p class="progress__done-note" data-intro-complete hidden>入门路径 12 课已全部读完</p>
     </div>
+
+    <ol class="course-list">
+      {catalog.introPath.map((lesson) => (
+        <li class="course-card">
+          <a class="course-card__link" href={lesson.url}>
+            <span class="course-card__top">
+              <span class="course-card__id">{lesson.id}</span>
+              <span class="status-badge" data-course-status data-course-id={lesson.id} data-state="todo">
+                未读
+              </span>
+            </span>
+            <span class="course-card__title">{lesson.title}</span>
+            <span class="course-card__concept">主概念：{lesson.course.data.concept}</span>
+            <span class="course-card__meta">
+              <span>约 {lesson.course.data.minutes} 分钟</span>
+              <span>M{lesson.moduleId}</span>
+              {lesson.course.data.us_compare && <span class="tag">美股对照</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </section>
 
-  {
-    modules.map(([moduleId, list]) => (
-      <section class="module" aria-labelledby={`module-${moduleId}`}>
-        <header class="module__head">
-          <h2 id={`module-${moduleId}`}>
-            模块 {moduleId} · {MODULES[moduleId] ?? '未分类'}
-          </h2>
-          <p class="module__stage">
-            阶段 {list[0]?.data.stage ?? '?'} · {STAGES[list[0]?.data.stage ?? 0] ?? ''}
-          </p>
-        </header>
+  <section class="modules-overview" aria-labelledby="modules-overview-heading">
+    <div class="section-head">
+      <h2 id="modules-overview-heading">M0–M7 模块总览（{totalLessons} 课）</h2>
+      <p class="section-head__hint">点击模块进入模块概览页，查看学习目标、先修建议与完整课表。</p>
+    </div>
 
-        <ul class="course-list">
-          {list.map((course) => (
-            <li class="course-card">
-              <a class="course-card__link" href={courseUrl(course)}>
-                <span class="course-card__top">
-                  <span class="course-card__id">{course.data.id}</span>
-                  <span class="badge" data-course-status data-course-id={course.data.id} data-state="todo">
-                    未读
-                  </span>
-                </span>
-                <span class="course-card__title">{course.data.title}</span>
-                <span class="course-card__concept">主概念：{course.data.concept}</span>
-                <span class="course-card__meta">
-                  <span>{course.data.minutes} 分钟</span>
-                  {isPlaceholder(course) && <span class="tag tag--muted">待交付</span>}
-                  {course.data.us_compare && <span class="tag">美股对照</span>}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+    <div class="module-grid">
+      {catalog.modules.map((mod) => (
+        <article class="module-card">
+          <div class="module-card__head">
+            <a class="module-card__title" href={mod.url}>
+              <span class="module-card__code">M{mod.id}</span>
+              <span>{mod.title}</span>
+            </a>
+            <span class="module-card__count">{mod.publishedCount}/{mod.totalCount}</span>
+          </div>
+
+          <ul class="module-card__objectives">
+            {mod.objectives.map((objective) => <li>{objective}</li>)}
+          </ul>
+
+          <div class="module-card__foot">
+            <a class="module-card__link" href={mod.url}>
+              {mod.publishedCount > 0 ? `查看全部 ${mod.totalCount} 课 →` : `查看 ${mod.totalCount} 课规划大纲 →`}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
