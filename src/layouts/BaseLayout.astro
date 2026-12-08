@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+import { SITE_AS_OF, SITE_NAME } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** 页脚日期：课程页优先取快照日期，无快照时取内容校核日 */
+  asOf?: string;
+}
+
+const {
+  title,
+  description = '一个可以每天读 20 分钟的金融课程站：一课一个主概念、一次自测、一条进度。',
+  asOf = SITE_AS_OF,
+} = Astro.props;
+
+const pageTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+
+    <header class="site-header" data-pagefind-ignore>
+      <div class="site-header__inner">
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true">￥</span>
+          <span class="brand__text">{SITE_NAME}</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">课程地图</a>
+          <a href="/review/">错题本</a>
+          <a href="/search/">搜索</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer" data-pagefind-ignore>
+      <p class="site-footer__date">页脚日期：<time datetime={asOf}>{asOf}</time></p>
+      <p class="site-footer__note">
+        本页为个人学习笔记，数据截至页脚标注日期。案例仅用于说明方法，不构成任何买卖建议。文中判断可能错，请以原始披露为准。
+      </p>
+      <p class="site-footer__links">
+        <a href="/components/">组件示例（KaTeX / Chart）</a>
+      </p>
+    </footer>
+
+    <script>
+      import { initSite } from '../scripts/site';
+      initSite();
+    </script>
+  </body>
+</html>

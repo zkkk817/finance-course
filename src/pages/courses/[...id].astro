@@ -1,0 +1,133 @@
+---
+import { render } from 'astro:content';
+import Quiz from '../../components/Quiz.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { courseSnapshots } from '../../lib/course-snapshots';
+import { courseUrl, isPlaceholder, loadCourses } from '../../lib/courses';
+import { MODULES, STAGES } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const courses = await loadCourses();
+  return courses.map((course) => ({
+    params: { id: course.id },
+    props: { course },
+  }));
+}
+
+const { course } = Astro.props;
+const courses = await loadCourses();
+const { Content } = await render(course);
+
+const position = courses.findIndex((item) => item.id === course.id);
+const previous = position > 0 ? courses[position - 1] : undefined;
+const next = position >= 0 && position < courses.length - 1 ? courses[position + 1] : undefined;
+const placeholder = isPlaceholder(course);
+const snapshot = placeholder ? undefined : courseSnapshots[course.data.id];
+const latestSnapshotDate = snapshot?.metrics?.reduce(
+  (latest, metric) => metric.as_of > latest ? metric.as_of : latest,
+  '',
+);
+const moduleName = MODULES[course.data.module] ?? '未分类';
+const stageName = STAGES[course.data.stage] ?? '未分类';
+---
+
+<BaseLayout title={course.data.title} asOf={latestSnapshotDate || course.data.as_of}>
+  <nav class="breadcrumb" data-pagefind-ignore aria-label="面包屑">
+    <a href="/">课程地图</a>
+    <span aria-hidden="true">/</span>
+    <span>阶段 {course.data.stage} · {stageName}</span>
+    <span aria-hidden="true">/</span>
+    <span>模块 {course.data.module} · {moduleName}</span>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{course.data.id} · {course.data.title}</span>
+  </nav>
+
+  <article class="course" data-pagefind-body>
+    <header class="course__head">
+      <p class="course__kicker">
+        {course.data.id} · 模块 {course.data.module} {moduleName}
+      </p>
+      <h1 data-pagefind-meta="title">{course.data.title}</h1>
+      <p class="course__concept">本课只讲一个概念：<strong>{course.data.concept}</strong></p>
+      <ul class="course__meta">
+        <li>约 {course.data.minutes} 分钟</li>
+        <li>历史案例：{course.data.case}</li>
+        <li>
+          校核日：<time datetime={course.data.as_of}>{course.data.as_of}</time>
+        </li>
+        <li>{course.data.us_compare ? '含美股对照' : '本课无美股对照'}</li>
+      </ul>
+    </header>
+
+    {placeholder && <p class="notice">本课正文待交付：契约与页面已就位，正文由内容批次按同一格式补入。</p>}
+
+    <div class="prose">
+      <Content components={{ Quiz }} />
+    </div>
+
+    {snapshot && (
+      <details class="course__sources" data-pagefind-ignore open>
+        <summary>数据快照</summary>
+        <ul>
+          {snapshot.metrics?.map((metric) => (
+            <li>
+              {metric.label}：<strong>{metric.value}{metric.unit}</strong>
+              {' · 来源：东方财富 '}
+              <a href={metric.source_url}>{metric.source}</a>
+              {' · as_of：'}<time datetime={metric.as_of}>{metric.as_of}</time>
+            </li>
+          ))}
+          <li>未接入：{snapshot.unavailable}</li>
+        </ul>
+      </details>
+    )}
+
+    <details class="course__sources" data-pagefind-ignore open>
+      <summary>本课引用来源（{course.data.sources.length} 条）</summary>
+      <ul>
+        {course.data.sources.map((source) => <li>{source}</li>)}
+      </ul>
+    </details>
+  </article>
+
+  <section class="course__actions" data-pagefind-ignore>
+    {
+      placeholder ? (
+        <p class="course__review">本课正文尚未交付，进度与错题统计暂不启用。</p>
+      ) : (
+        <>
+          <p class="course__review">
+            待复习 <strong data-course-review-count data-course-id={course.data.id}>0</strong> 题 ·
+            <a href="/review/">去错题本</a>
+          </p>
+          <button class="button" type="button" data-mark-read data-course-id={course.data.id} aria-pressed="false">
+            标记已读完
+          </button>
+        </>
+      )
+    }
+  </section>
+
+  <nav class="pager" data-pagefind-ignore aria-label="课程导航">
+    {
+      previous ? (
+        <a class="pager__link" href={courseUrl(previous)}>
+          <span class="pager__label">上一课</span>
+          <strong>{previous.data.id} · {previous.data.title}</strong>
+        </a>
+      ) : (
+        <span class="pager__placeholder">已经是第一课</span>
+      )
+    }
+    {
+      next ? (
+        <a class="pager__link pager__link--next" href={courseUrl(next)}>
+          <span class="pager__label">下一课</span>
+          <strong>{next.data.id} · {next.data.title}</strong>
+        </a>
+      ) : (
+        <span class="pager__placeholder">已经是最后一课</span>
+      )
+    }
+  </nav>
+</BaseLayout>

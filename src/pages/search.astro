@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="搜索">
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+    <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  </Fragment>
+
+  <section class="page-head">
+    <p class="eyebrow">Pagefind · 构建期索引</p>
+    <h1>搜索</h1>
+    <p class="lede">
+      按标题或正文关键词查找课程。索引在 <code>npm run build</code> 时生成；<code>npm run dev</code> 下没有索引，搜索不可用。
+    </p>
+  </section>
+
+  <div id="search" class="search-box"></div>
+
+  <p class="notice" data-search-hint hidden>
+    还没有可用的搜索索引：先运行 <code>npm run build</code>，再运行 <code>npm run preview</code> 打开本页。
+  </p>
+</BaseLayout>

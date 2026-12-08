@@ -1,0 +1,65 @@
+---
+layout: ../layouts/BaseLayout.astro
+title: "组件示例：KaTeX 与 Chart"
+asOf: "2026-12-01"
+---
+
+import Chart from '../components/Chart.astro';
+
+这个页面只做一件事：证明「数学公式」与「图表」两条渲染链在构建期就能工作。它不是课程，也不进入 Pagefind 索引。
+
+## 数学（KaTeX）
+
+行内公式：现值 $PV = \dfrac{FV}{(1+r)^n}$，复利 $FV = PV \times (1+r)^n$。
+
+块级公式：
+
+$$
+\text{实际利率} \approx \text{名义利率} - \text{通胀率}
+$$
+
+## 折线图（Chart 组件）
+
+<Chart
+  spec={{
+    type: 'line',
+    title: '示例：净值曲线（虚构数据，仅演示）',
+    labels: ['第 1 周', '第 2 周', '第 3 周', '第 4 周', '第 5 周', '第 6 周'],
+    series: [
+      { name: '课程示例', values: [100, 103, 101, 107, 105, 112] },
+      { name: '对照基准', values: [100, 101, 102, 103, 104, 106] },
+    ],
+    note: '数据为虚构，只用于验证折线渲染与图例。',
+  }}
+/>
+
+## 柱状图（同一组件，type 换一下）
+
+<Chart
+  spec={{
+    type: 'bar',
+    title: '示例：配置比例（虚构数据，仅演示）',
+    labels: ['股票', '债券', '现金', '黄金'],
+    series: [{ name: '配置比例', values: [55, 25, 15, 5] }],
+    unit: '%',
+    note: '数据为虚构，只用于验证柱状渲染与单位标注。',
+  }}
+/>
+
+## 在课程 MDX 里怎么用
+
+```mdx
+import Chart from '../../components/Chart.astro';
+
+<Chart
+  spec={{
+    type: 'line',
+    title: '你的图表标题',
+    labels: ['2022', '2023', '2024'],
+    series: [{ name: '序列名', values: [1, 2, 3] }],
+    unit: '%',
+  }}
+/>
+```
+
+图表在构建期渲染成纯 SVG，不加载任何图表库；`spec` 只支持 `line` 与 `bar`，字段写错时构建会报错。

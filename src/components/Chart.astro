@@ -1,0 +1,198 @@
+---
+/**
+ * <Chart spec={{ ... }} />
+ *
+ * spec 由 MDX 内联 JSON 传入，当前只支持折线（line）与柱状（bar）。
+ * 渲染成纯 SVG：构建期出图、零客户端 JS，离线可读。
+ * 以后要换成 ECharts，只改这一个文件即可，课程内容不动。
+ */
+interface ChartSeries {
+  name: string;
+  values: number[];
+  color?: string;
+}
+
+interface ChartSpec {
+  type: 'line' | 'bar';
+  title?: string;
+  labels: string[];
+  series: ChartSeries[];
+  unit?: string;
+  note?: string;
+}
+
+interface Props {
+  spec: ChartSpec;
+}
+
+const { spec } = Astro.props;
+const { type, title, labels, series, unit = '', note } = spec;
+
+if (type !== 'line' && type !== 'bar') {
+  throw new Error(`<Chart> 的 type 只支持 "line" 或 "bar"，收到的是「${String(type)}」`);
+}
+if (!Array.isArray(labels) || labels.length === 0) {
+  throw new Error('<Chart> 的 labels 不能为空');
+}
+if (!Array.isArray(series) || series.length === 0) {
+  throw new Error('<Chart> 的 series 不能为空');
+}
+for (const item of series) {
+  if (item.values.length !== labels.length) {
+    throw new Error(`<Chart> 中「${item.name}」的数据点（${item.values.length}）与 labels（${labels.length}）不一致`);
+  }
+}
+
+const width = 720;
+const height = 340;
+const pad = { top: 26, right: 18, bottom: 54, left: 58 };
+const innerW = width - pad.left - pad.right;
+const innerH = height - pad.top - pad.bottom;
+
+const allValues = series.flatMap((item) => item.values);
+// 柱状图必须有 0 基线；折线图不必从 0 起，否则小幅波动会被压成一条平线。
+const dataMin = type === 'bar' ? Math.min(0, ...allValues) : Math.min(...allValues);
+const dataMax = type === 'bar' ? Math.max(0, ...allValues) : Math.max(...allValues);
+const rawSpan = dataMax - dataMin || Math.abs(dataMax) || 1;
+const domainMin = type === 'bar' ? dataMin : dataMin - rawSpan * 0.06;
+const domainMax = dataMax + rawSpan * 0.1;
+
+const scaleY = (value: number): number =>
+  pad.top + innerH - ((value - domainMin) / (domainMax - domainMin)) * innerH;
+const bandWidth = innerW / labels.length;
+const scaleX = (index: number): number =>
+  labels.length === 1 ? pad.left + innerW / 2 : pad.left + index * (innerW / (labels.length - 1));
+
+const palette = ['#0d5c63', '#b45309', '#6d28d9', '#be123c', '#0369a1'];
+const seriesColors = series.map((item, index) => item.color ?? palette[index % palette.length]);
+
+const tickCount = 5;
+const ticks = Array.from({ length: tickCount + 1 }, (_, index) => domainMin + ((domainMax - domainMin) * index) / tickCount);
+const formatTick = (value: number): string => {
+  const abs = Math.abs(value);
+  if (abs >= 1000) return value.toFixed(0);
+  if (abs >= 10) return value.toFixed(1).replace(/\.0$/, '');
+  return value.toFixed(2).replace(/\.?0+$/, '') || '0';
+};
+const formatValue = (value: number): string => {
+  const abs = Math.abs(value);
+  if (abs >= 100) return value.toFixed(0);
+  if (abs >= 10) return value.toFixed(1);
+  return value.toFixed(2).replace(/\.?0+$/, '');
+};
+
+const linePaths = series.map((item, seriesIndex) => {
+  const points = item.values.map((value, index) => `${scaleX(index).toFixed(1)},${scaleY(value).toFixed(1)}`);
+  return { path: `M${points.join(' L')}`, color: seriesColors[seriesIndex], name: item.name };
+});
+
+const barWidth = (bandWidth * 0.68) / series.length;
+const bars = series.flatMap((item, seriesIndex) =>
+  item.values.map((value, index) => {
+    const x = pad.left + bandWidth * index + bandWidth * 0.16 + seriesIndex * barWidth;
+    const y = scaleY(value);
+    const zeroY = scaleY(0);
+    return {
+      x,
+      y: Math.min(y, zeroY),
+      width: barWidth,
+      height: Math.max(Math.abs(zeroY - y), 0.5),
+      color: seriesColors[seriesIndex],
+      label: `${item.name} · ${labels[index]}：${formatValue(value)}${unit}`,
+    };
+  }),
+);
+
+const longestLabel = labels.reduce((max, label) => Math.max(max, label.length), 0);
+const rotateLabels = labels.length > 6 || longestLabel > 6;
+const ariaLabel = `${title ?? '示意图'}：${series.map((item) => item.name).join('、')}，横轴为${labels.join('、')}`;
+---
+
+<figure class="chart">
+  {
+    title && (
+      <figcaption class="chart__title">
+        {title}
+        {unit && <span class="chart__unit">单位：{unit}</span>}
+      </figcaption>
+    )
+  }
+
+  {
+    series.length > 1 && (
+      <ul class="chart__legend">
+        {series.map((item, index) => (
+          <li>
+            <span class="chart__swatch" style={`background:${seriesColors[index]}`} aria-hidden="true" />
+            {item.name}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <svg
+    class="chart__svg"
+    viewBox={`0 0 ${width} ${height}`}
+    role="img"
+    aria-label={ariaLabel}
+    preserveAspectRatio="xMidYMid meet"
+  >
+    <title>{title ?? '示意图'}</title>
+    {
+      ticks.map((value) => (
+        <g>
+          <line
+            x1={pad.left}
+            x2={pad.left + innerW}
+            y1={scaleY(value)}
+            y2={scaleY(value)}
+            class={Math.abs(value) < 1e-9 ? 'chart__grid chart__grid--zero' : 'chart__grid'}
+          />
+          <text x={pad.left - 10} y={scaleY(value) + 4} class="chart__tick" text-anchor="end">
+            {formatTick(value)}
+          </text>
+        </g>
+      ))
+    }
+
+    {
+      type === 'line'
+        ? linePaths.map((item) => (
+            <path d={item.path} fill="none" stroke={item.color} stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+          ))
+        : bars.map((bar) => (
+            <rect x={bar.x} y={bar.y} width={bar.width} height={bar.height} fill={bar.color} rx="2">
+              <title>{bar.label}</title>
+            </rect>
+          ))
+    }
+
+    {
+      type === 'line' &&
+        series.flatMap((item, seriesIndex) =>
+          item.values.map((value, index) => (
+            <circle cx={scaleX(index)} cy={scaleY(value)} r="3.2" fill={seriesColors[seriesIndex]}>
+              <title>{`${item.name} · ${labels[index]}：${formatValue(value)}${unit}`}</title>
+            </circle>
+          )),
+        )
+    }
+
+    {
+      labels.map((label, index) => (
+        <text
+          x={type === 'bar' ? pad.left + bandWidth * index + bandWidth / 2 : scaleX(index)}
+          y={pad.top + innerH + 22}
+          class="chart__label"
+          text-anchor={rotateLabels ? 'end' : 'middle'}
+          transform={rotateLabels ? `rotate(-35 ${type === 'bar' ? pad.left + bandWidth * index + bandWidth / 2 : scaleX(index)} ${pad.top + innerH + 22})` : undefined}
+        >
+          {label}
+        </text>
+      ))
+    }
+  </svg>
+
+  {note && <p class="chart__note">{note}</p>}
+</figure>

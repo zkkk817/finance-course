@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "CN:600519.SH:2025A",
+  "generated_at": "2026-12-01T05:59:49Z",
+  "market": "CN",
+  "symbol": "600519.SH",
+  "name": "贵州茅台",
+  "currency": "CNY",
+  "period": {
+    "label": "2025A",
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "report_type": "年报",
+    "cumulative": true,
+    "published_at": "2026-04-17"
+  },
+  "request": {
+    "market": "CN",
+    "symbol": "600519.SH",
+    "period": "2025A",
+    "report_type": "年报"
+  },
+  "metrics": {
+    "revenue": {
+      "label": "营业总收入",
+      "value": 172054171890.91,
+      "unit": "CNY",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-datacenter",
+      "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD",
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "definition": "revenue_total",
+      "kind": "reported",
+      "published_at": "2026-04-17",
+      "note": "合并报表，年初至报告期末累计数（A 股定期报告口径）",
+      "cross_check": {
+        "source": "eastmoney-f10",
+        "value": 172054171890.91,
+        "diff_pct": 0.0,
+        "ok": true
+      }
+    },
+    "net_profit_parent": {
+      "label": "归属于母公司股东的净利润",
+      "value": 82320067101.68,
+      "unit": "CNY",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-datacenter",
+      "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD",
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "definition": "net_profit_parent",
+      "kind": "reported",
+      "published_at": "2026-04-17",
+      "cross_check": {
+        "source": "eastmoney-f10",
+        "value": 82320067101.68,
+        "diff_pct": 0.0,
+        "ok": true
+      }
+    },
+    "eps_basic": {
+      "label": "基本每股收益",
+      "value": 65.66,
+      "unit": "CNY/share",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-datacenter",
+      "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD",
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "definition": "eps_basic",
+      "kind": "reported",
+      "published_at": "2026-04-17",
+      "cross_check": {
+        "source": "eastmoney-f10",
+        "value": 65.66,
+        "diff_pct": 0.0,
+        "ok": true
+      }
+    },
+    "roe_weighted": {
+      "label": "加权平均净资产收益率",
+      "value": 32.53,
+      "unit": "%",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-datacenter",
+      "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD",
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "definition": "roe_weighted",
+      "kind": "reported",
+      "published_at": "2026-04-17",
+      "note": "累计口径；年化与否则取决于报告期，跨期比较前先看 period",
+      "cross_check": {
+        "source": "eastmoney-f10",
+        "value": 32.53,
+        "diff_pct": 0.0,
+        "ok": true
+      }
+    },
+    "gross_margin": {
+      "label": "销售毛利率",
+      "value": 91.1795516835,
+      "unit": "%",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-datacenter",
+      "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD",
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "definition": "gross_margin",
+      "kind": "reported",
+      "published_at": "2026-04-17",
+      "cross_check": {
+        "source": "eastmoney-f10",
+        "value": 91.1795516835,
+        "diff_pct": 0.0,
+        "ok": true
+      }
+    },
+    "bps": {
+      "label": "每股净资产",
+      "value": 195.355449727901,
+      "unit": "CNY/share",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-datacenter",
+      "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD",
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "definition": "bps",
+      "kind": "reported",
+      "published_at": "2026-04-17",
+      "cross_check": {
+        "source": "eastmoney-f10",
+        "value": 195.355449727901,
+        "diff_pct": 0.0,
+        "ok": true
+      }
+    },
+    "ocf_per_share": {
+      "label": "每股经营活动产生的现金流量净额",
+      "value": 49.128538116153,
+      "unit": "CNY/share",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-datacenter",
+      "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD",
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "definition": "ocf_per_share",
+      "kind": "reported",
+      "published_at": "2026-04-17"
+    },
+    "net_margin_parent": {
+      "label": "归母净利率",
+      "value": 47.8454,
+      "unit": "%",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-datacenter",
+      "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD",
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "definition": "net_margin_parent",
+      "kind": "derived",
+      "note": "与东财 F10 的「销售净利率」口径不同：这里分子只取归母净利润",
+      "derived_from": [
+        "net_profit_parent",
+        "revenue"
+      ],
+      "formula": "归母净利润 / 营业总收入 × 100"
+    },
+    "net_margin": {
+      "label": "销售净利率",
+      "value": 50.5278865155,
+      "unit": "%",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-f10",
+      "source_url": "http://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?type=0",
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "definition": "net_margin",
+      "kind": "reported",
+      "published_at": "2026-04-17"
+    },
+    "debt_ratio": {
+      "label": "资产负债率",
+      "value": 16.4153621922,
+      "unit": "%",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-f10",
+      "source_url": "http://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?type=0",
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "definition": "debt_ratio",
+      "kind": "reported",
+      "published_at": "2026-04-17"
+    },
+    "close_at_period_end": {
+      "label": "报告期末收盘价（不复权）",
+      "value": 1377.18,
+      "unit": "CNY/share",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "tencent-kline",
+      "source_url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline",
+      "retrieved_at": "2026-12-01T05:59:46Z",
+      "definition": "close_price",
+      "kind": "reported",
+      "note": "报告期末 2025-12-31 之前最后一个交易日；不复权，避免与分红口径混用"
+    },
+    "last_close": {
+      "label": "最新收盘价（抓取日）",
+      "value": 1481.37,
+      "unit": "CNY/share",
+      "period": "2026-12-01",
+      "as_of": "2026-12-01",
+      "source": "tencent-quote",
+      "source_url": "https://qt.gtimg.cn/",
+      "retrieved_at": "2026-12-01T05:59:47Z",
+      "definition": "last_close",
+      "kind": "reported",
+      "note": "行情快照，随抓取时间变化；课程引用时必须同时显示 as_of"
+    },
+    "pe_ttm": {
+      "label": "市盈率（TTM）",
+      "value": 22.54,
+      "unit": "倍",
+      "period": "2026-12-01",
+      "as_of": "2026-12-01",
+      "source": "tencent-quote",
+      "source_url": "https://qt.gtimg.cn/",
+      "retrieved_at": "2026-12-01T05:59:47Z",
+      "definition": "pe_ttm",
+      "kind": "reported",
+      "note": "行情快照，随抓取时间变化；课程引用时必须同时显示 as_of"
+    },
+    "pb": {
+      "label": "市净率",
+      "value": 6.83,
+      "unit": "倍",
+      "period": "2026-12-01",
+      "as_of": "2026-12-01",
+      "source": "tencent-quote",
+      "source_url": "https://qt.gtimg.cn/",
+      "retrieved_at": "2026-12-01T05:59:47Z",
+      "definition": "pb",
+      "kind": "reported",
+      "note": "行情快照，随抓取时间变化；课程引用时必须同时显示 as_of"
+    },
+    "market_cap_total": {
+      "label": "总市值",
+      "value": 1851833000000.0002,
+      "unit": "CNY",
+      "period": "2026-12-01",
+      "as_of": "2026-12-01",
+      "source": "tencent-quote",
+      "source_url": "https://qt.gtimg.cn/",
+      "retrieved_at": "2026-12-01T05:59:47Z",
+      "definition": "market_cap_total",
+      "kind": "reported",
+      "note": "行情快照，随抓取时间变化；课程引用时必须同时显示 as_of"
+    },
+    "dividend_per_share": {
+      "label": "每股现金分红（税前）",
+      "value": 28.02423,
+      "unit": "CNY/share",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-dividend",
+      "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_SHAREBONUS_DET",
+      "retrieved_at": "2026-12-01T05:59:47Z",
+      "definition": "dividend_per_share",
+      "kind": "reported",
+      "note": "预案：10派280.2423元(含税)；进度：实施分配"
+    },
+    "dividend_yield": {
+      "label": "股息率（按报告期末收盘价）",
+      "value": 2.0349,
+      "unit": "%",
+      "period": "2025-01-01/2025-12-31",
+      "as_of": "2025-12-31",
+      "source": "eastmoney-dividend",
+      "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_SHAREBONUS_DET",
+      "retrieved_at": "2026-12-01T05:59:47Z",
+      "definition": "dividend_yield",
+      "kind": "derived",
+      "note": "未考虑红利税与分红再投资；与行情软件的「股息率」口径可能不同",
+      "derived_from": [
+        "dividend_per_share",
+        "close_at_period_end"
+      ],
+      "formula": "每股现金分红 / 报告期末收盘价 × 100"
+    }
+  },
+  "filing": {
+    "title": "贵州茅台2025年年度报告",
+    "url": "http://static.cninfo.com.cn/finalpage/2026-04-17/1225114741.PDF",
+    "published_at": "2026-04-17"
+  },
+  "lineage": [
+    {
+      "source": "eastmoney-datacenter",
+      "provider": "东方财富数据中心",
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?columns=ALL&pageNumber=1&pageSize=50&sortColumns=REPORTDATE&sortTypes=-1&filter=(SECURITY_CODE%3D%22600519%22)&reportName=RPT_LICO_FN_CPD",
+      "http_status": 200,
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "bytes": 46916,
+      "sha256": "af4940ed4e49df633b2d67bb34a45ef1741d7318e1d10bd01a08a22c93ca1c29",
+      "duration_ms": 1246,
+      "raw_path": "data/raw/eastmoney-datacenter/eastmoney-datacenter-af4940ed4e49.raw"
+    },
+    {
+      "source": "eastmoney-f10",
+      "provider": "东方财富 F10",
+      "url": "http://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?type=0&code=SH600519",
+      "http_status": 200,
+      "retrieved_at": "2026-12-01T05:59:45Z",
+      "bytes": 48696,
+      "sha256": "a550978d24be8c69a14896e80e58df0a75c1d3cb365e96cd526a4caf11e3e8d3",
+      "duration_ms": 220,
+      "raw_path": "data/raw/eastmoney-f10/eastmoney-f10-a550978d24be.raw"
+    },
+    {
+      "source": "tencent-kline",
+      "provider": "腾讯财经",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param=sh600519,day,2025-12-06,2026-01-06,40",
+      "http_status": 200,
+      "retrieved_at": "2026-12-01T05:59:46Z",
+      "bytes": 3146,
+      "sha256": "636ca6acf268a561debb6eb63a35142eba1f95191406b74bd9d72a7b25feb1a3",
+      "duration_ms": 454,
+      "raw_path": "data/raw/tencent-kline/tencent-kline-636ca6acf268.raw"
+    },
+    {
+      "source": "tencent-quote",
+      "provider": "腾讯财经",
+      "url": "https://qt.gtimg.cn/q=sh600519",
+      "http_status": 200,
+      "retrieved_at": "2026-12-01T05:59:47Z",
+      "bytes": 539,
+      "sha256": "92a69cdc2e410d2bcd3792ff0f8c4bd2df1e124679b48e9d7a396804ab431555",
+      "duration_ms": 994,
+      "raw_path": "data/raw/tencent-quote/tencent-quote-92a69cdc2e41.raw"
+    },
+    {
+      "source": "eastmoney-dividend",
+      "provider": "东方财富分红送配",
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?columns=ALL&pageNumber=1&pageSize=50&sortColumns=REPORT_DATE&sortTypes=-1&filter=(SECURITY_CODE%3D%22600519%22)&reportName=RPT_SHAREBONUS_DET",
+      "http_status": 200,
+      "retrieved_at": "2026-12-01T05:59:47Z",
+      "bytes": 26708,
+      "sha256": "e302600725f353e45235b26cbfeb4c6f9808c79ba9d988f0620e4d44357ee861",
+      "duration_ms": 566,
+      "raw_path": "data/raw/eastmoney-dividend/eastmoney-dividend-e302600725f3.raw"
+    },
+    {
+      "source": "cninfo-warm",
+      "provider": "巨潮资讯",
+      "url": "http://www.cninfo.com.cn/new/disclosure/stock?stockCode=600519&orgId=gssh0600519",
+      "http_status": 200,
+      "retrieved_at": "2026-12-01T05:59:49Z",
+      "bytes": 176439,
+      "sha256": "d3bc3a68d0a4b96995792df9f13000e30b3b7a8a17c0221eb7628a7766c8054f",
+      "duration_ms": 1424
+    },
+    {
+      "source": "cninfo",
+      "provider": "巨潮资讯",
+      "url": "http://www.cninfo.com.cn/new/hisAnnouncement/query",
+      "http_status": 200,
+      "retrieved_at": "2026-12-01T05:59:49Z",
+      "bytes": 3520,
+      "sha256": "d339fb7014a35210885ea937230cb1e3266d119f17a92eabffce065b49becce6"
+    }
+  ],
+  "warnings": [],
+  "completeness": {
+    "reported": 15,
+    "derived": 2,
+    "unavailable": 0,
+    "total": 17
+  },
+  "footer_note": "本文件为个人学习用的数据快照；每个数字带 source 与 as_of，引用时请连同两者一起显示。"
+}

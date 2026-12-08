@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { courseUrl, isPlaceholder, loadCourses, type Course } from '../lib/courses';
+import { MODULES, STAGES } from '../lib/site';
+
+const courses = await loadCourses();
+const total = courses.length;
+
+const groups = new Map<number, Course[]>();
+for (const course of courses) {
+  const list = groups.get(course.data.module) ?? [];
+  list.push(course);
+  groups.set(course.data.module, list);
+}
+const modules = [...groups.entries()].sort(([a], [b]) => a - b);
+const firstCourse = courses[0];
+---
+
+<BaseLayout title="课程地图">
+  <section class="hero">
+    <p class="eyebrow">最短可用路径 · {total} 课 · 每课约 20 分钟</p>
+    <h1>课程地图</h1>
+    <p class="lede">
+      按模块分组、按学习顺序排列。每课只讲一个主概念，读完做 3 道自测；答错的题会进错题本。
+      进度只存在这台设备的浏览器里。
+    </p>
+
+    <div class="progress">
+      <p class="progress__text">
+        已读完 <strong data-progress-counter data-total={total}>0/{total}</strong> 课
+      </p>
+      <div class="progress__track" role="presentation">
+        <span class="progress__bar" data-progress-bar data-total={total}></span>
+      </div>
+      {firstCourse && <a class="button" href={courseUrl(firstCourse)}>从第 {firstCourse.data.id} 课开始</a>}
+    </div>
+  </section>
+
+  {
+    modules.map(([moduleId, list]) => (
+      <section class="module" aria-labelledby={`module-${moduleId}`}>
+        <header class="module__head">
+          <h2 id={`module-${moduleId}`}>
+            模块 {moduleId} · {MODULES[moduleId] ?? '未分类'}
+          </h2>
+          <p class="module__stage">
+            阶段 {list[0]?.data.stage ?? '?'} · {STAGES[list[0]?.data.stage ?? 0] ?? ''}
+          </p>
+        </header>
+
+        <ul class="course-list">
+          {list.map((course) => (
+            <li class="course-card">
+              <a class="course-card__link" href={courseUrl(course)}>
+                <span class="course-card__top">
+                  <span class="course-card__id">{course.data.id}</span>
+                  <span class="badge" data-course-status data-course-id={course.data.id} data-state="todo">
+                    未读
+                  </span>
+                </span>
+                <span class="course-card__title">{course.data.title}</span>
+                <span class="course-card__concept">主概念：{course.data.concept}</span>
+                <span class="course-card__meta">
+                  <span>{course.data.minutes} 分钟</span>
+                  {isPlaceholder(course) && <span class="tag tag--muted">待交付</span>}
+                  {course.data.us_compare && <span class="tag">美股对照</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>

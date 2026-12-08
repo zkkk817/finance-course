@@ -1,0 +1,47 @@
+---
+interface Props {
+  /** 形如「1-1-q1」，用于错题本去重 */
+  id: string;
+  question: string;
+  options: string[];
+  /** 正确选项的 0 基下标 */
+  answer: number;
+  explain: string;
+}
+
+const { id, question, options, answer, explain } = Astro.props;
+
+if (!/^\d+-\d+-q\d+$/.test(id)) {
+  throw new Error(`<Quiz> 的 id 必须形如「1-1-q1」，收到的是「${id}」`);
+}
+if (!Number.isInteger(answer) || answer < 0 || answer >= options.length) {
+  throw new Error(`<Quiz id="${id}"> 的 answer=${answer} 越界（共 ${options.length} 个选项，下标从 0 开始）`);
+}
+
+const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+const payload = JSON.stringify({ id, question, options, answer, explain }).replace(/</g, '\\u003c');
+---
+
+<fieldset class="quiz" data-quiz data-quiz-id={id}>
+  <legend class="quiz__question">
+    <span class="quiz__tag">自测</span>
+    {question}
+  </legend>
+
+  <div class="quiz__options">
+    {
+      options.map((option, index) => (
+        <label class="quiz__option">
+          <input type="radio" name={id} value={String(index)} />
+          <span class="quiz__letter" aria-hidden="true">{letters[index]}</span>
+          <span class="quiz__text">{option}</span>
+        </label>
+      ))
+    }
+  </div>
+
+  <p class="quiz__result" role="status" aria-live="polite" hidden></p>
+  <p class="quiz__explain" hidden>{explain}</p>
+
+  <script type="application/json" is:inline set:html={payload}></script>
+</fieldset>

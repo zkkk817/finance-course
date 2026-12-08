@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { courseUrl, loadCourses } from '../lib/courses';
+
+const courses = await loadCourses();
+const courseMapJson = JSON.stringify(
+  courses.map((course) => ({ id: course.data.id, title: course.data.title, url: courseUrl(course) })),
+).replace(/</g, '\\u003c');
+---
+
+<BaseLayout title="错题本">
+  <section class="page-head">
+    <p class="eyebrow">只存在这台设备的浏览器里</p>
+    <h1>错题本</h1>
+    <p class="lede">
+      答错的自测题会自动收在这里，按课聚合。可以逐题标记「已掌握」，也可以一次清空（需要点两次确认）。
+    </p>
+    <p class="review-total">待复习 <strong data-review-total>0</strong> 题</p>
+  </section>
+
+  <div class="review" data-review-root>
+    <p class="empty" data-review-empty>错题本还是空的。<a href="/">去课程地图</a> 做几道自测题吧。</p>
+    <div data-review-list></div>
+  </div>
+
+  <div class="review-actions" data-review-actions hidden>
+    <button class="button button--danger" type="button" data-review-clear>清空错题本</button>
+    <p class="review-actions__hint">清空后无法恢复；只想清掉一题就点那一题的「标记已掌握」。</p>
+  </div>
+
+  <script type="application/json" id="course-map" is:inline set:html={courseMapJson}></script>
+</BaseLayout>
