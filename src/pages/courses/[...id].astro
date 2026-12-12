@@ -14,7 +14,7 @@ import {
   moduleUrl,
   type ResolvedPublishedLesson,
 } from '../../lib/courses';
-import { STAGES } from '../../lib/site';
+import { STAGES, withBase } from '../../lib/site';
 
 export async function getStaticPaths() {
   const catalog = await loadCatalogData();
@@ -70,7 +70,7 @@ if (snapshot) {
   mobileCrumbCurrent={`${course.data.id} ${course.data.title}`}
 >
   <nav class="breadcrumb" data-pagefind-ignore="all" aria-label="面包屑">
-    <a href="/">课程地图</a>
+    <a href={withBase('/')}>课程地图</a>
     <span aria-hidden="true">/</span>
     <a href={moduleUrl(lesson.moduleSlug)}>M{lesson.moduleId} · {lesson.moduleTitle}</a>
     <span aria-hidden="true">/</span>
@@ -135,7 +135,7 @@ if (snapshot) {
       <>
         <p class="course__review">
           本课待复习 <strong data-course-review-count data-course-id={course.data.id}>0</strong> 题 ·
-          <a href={`/review/#course-${course.data.id}`}>前往错题本</a>
+          <a href={withBase(`/review/#course-${course.data.id}`)}>前往错题本</a>
         </p>
         <button class="button" type="button" data-mark-read data-course-id={course.data.id} aria-pressed="false">
           标记已读完
@@ -155,7 +155,7 @@ if (snapshot) {
           下一入门课：{introInfo.nextIntro.id} · {introInfo.nextIntro.title}
         </a>
       ) : (
-        <a href="/#intro-path">返回入门路径总览</a>
+        <a href={withBase('/#intro-path')}>返回入门路径总览</a>
       )}
     </div>
   )}

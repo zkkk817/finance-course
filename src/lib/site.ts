@@ -5,6 +5,52 @@ export const SITE_AS_OF = '2026-12-01';
 
 export const SITE_NAME = '金融知识学习';
 
+/**
+ * 规范化子路径前缀（根部署时为 ''，子路径部署时为 '/finance-course'）。
+ */
+export const BASE_PATH = (() => {
+  const raw = (import.meta.env.BASE_URL ?? '/').trim().replace(/\/+$/, '');
+  if (!raw || raw === '/') return '';
+  return raw.startsWith('/') ? raw : `/${raw}`;
+})();
+
+/**
+ * 为站内相对/根路径补齐 BASE_PATH 前缀（幂等，且自动跳过外链、协议相对路径与纯锚点）。
+ */
+export function withBase(path: string): string {
+  const trimmed = path.trim();
+  if (!trimmed) {
+    return BASE_PATH ? `${BASE_PATH}/` : '/';
+  }
+  if (/^(?:[a-z][a-z\d+\-.]*:|\/\/|#)/i.test(trimmed)) {
+    return trimmed;
+  }
+  const normalized = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  if (!BASE_PATH) {
+    return normalized;
+  }
+  if (
+    normalized === BASE_PATH ||
+    normalized.startsWith(`${BASE_PATH}/`) ||
+    normalized.startsWith(`${BASE_PATH}#`) ||
+    normalized.startsWith(`${BASE_PATH}?`)
+  ) {
+    return normalized;
+  }
+  if (normalized === '/') {
+    return `${BASE_PATH}/`;
+  }
+  return `${BASE_PATH}${normalized}`;
+}
+
+/**
+ * 规范化路由 pathname（统一补全末尾 '/'），用于精确比较 aria-current。
+ */
+export function normalizeRoutePath(pathname: string): string {
+  const withoutTrailing = pathname.replace(/\/+$/, '');
+  return `${withoutTrailing || ''}/`;
+}
+
 /** 模块号 → 模块名（对应 TRIT-36 课程大纲）。 */
 export const MODULES: Record<number, string> = {
   0: '出发前',

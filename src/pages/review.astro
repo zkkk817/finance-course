@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadCatalogData } from '../lib/courses';
+import { withBase } from '../lib/site';
 
 const catalog = await loadCatalogData();
 const firstIntro = catalog.introPath[0];
@@ -32,7 +33,7 @@ const courseMapJson = JSON.stringify(
             返回当前进度课程
           </a>
         )}
-        <a class="button button--ghost" href="/">返回课程地图</a>
+        <a class="button button--ghost" href={withBase('/')}>返回课程地图</a>
       </div>
     </div>
     <div data-review-list></div>

@@ -1,5 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/site';
+
+const homeUrl = withBase('/');
+const pagefindCssUrl = withBase('/pagefind/pagefind-ui.css');
+const pagefindJsUrl = withBase('/pagefind/pagefind-ui.js');
+const pagefindBundlePath = withBase('/pagefind/');
 ---
 
 <BaseLayout
@@ -8,8 +14,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   mobileCrumbCurrent="全站搜索"
 >
   <Fragment slot="head">
-    <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
-    <script is:inline src="/pagefind/pagefind-ui.js"></script>
+    <link rel="stylesheet" href={pagefindCssUrl} />
+    <script is:inline src={pagefindJsUrl}></script>
   </Fragment>
 
   <section class="page-head">
@@ -17,14 +23,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1>全站搜索</h1>
     <p class="lede">
       仅检索已上线课程的课号、标题与正文内容。若无结果，可尝试输入课号或中文关键词（如「降准」「复利」「红利」），或前往
-      <a href="/">课程地图</a>浏览完整大纲。
+      <a href={homeUrl}>课程地图</a>浏览完整大纲。
     </p>
   </section>
 
-  <div id="search" class="search-box"></div>
+  <div
+    id="search"
+    class="search-box"
+    data-bundle-path={pagefindBundlePath}
+    data-base-url={homeUrl}
+  ></div>
 
   <div class="notice" data-search-hint hidden>
     还没有可用的搜索索引：请先运行 <code>npm run build</code>，再通过 <code>npm run preview</code> 打开本页，或先返回
-    <a href="/">课程地图</a>。
+    <a href={homeUrl}>课程地图</a>。
   </div>
 </BaseLayout>

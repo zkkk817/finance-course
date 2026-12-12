@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadCatalogData, type ResolvedModule } from '../../lib/courses';
+import { withBase } from '../../lib/site';
 
 export async function getStaticPaths() {
   const catalog = await loadCatalogData();
@@ -31,7 +32,7 @@ const nextMod = modIndex >= 0 && modIndex < catalog.modules.length - 1 ? catalog
   mobileCrumbCurrent="模块概览"
 >
   <nav class="breadcrumb" data-pagefind-ignore="all" aria-label="面包屑">
-    <a href="/">课程地图</a>
+    <a href={withBase('/')}>课程地图</a>
     <span aria-hidden="true">/</span>
     <span aria-current="page">M{mod.id} · {mod.title}</span>
   </nav>

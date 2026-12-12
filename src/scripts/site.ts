@@ -4,6 +4,7 @@
  */
 
 import { initSandboxes } from './sandboxes';
+import { withBase } from '../lib/site';
 
 interface ProgressState {
   completed: Record<string, number>;
@@ -481,7 +482,7 @@ function initSearchShortcut(): void {
         input.focus();
         input.select();
       } else {
-        window.location.href = '/search/';
+        window.location.href = withBase('/search/');
       }
     }
   });
@@ -628,7 +629,7 @@ function initQuizzes(): void {
           result.append(msg);
           if (!correct) {
             const link = createElement('a', 'quiz__review-link', '前往错题本');
-            link.href = `/review/#course-${courseId}`;
+            link.href = withBase(`/review/#course-${courseId}`);
             result.append(link);
           }
         }
@@ -718,7 +719,7 @@ function initReview(): void {
 
       const heading = createElement('h2', 'review-group__title');
       const link = createElement('a', undefined, `${courseId} · ${course?.title ?? courseId}`);
-      link.href = course?.url ?? '/';
+      link.href = course?.url ?? withBase('/');
       heading.append(link);
       heading.append(createElement('span', 'review-group__count', `${entries.length} 题`));
       section.append(heading);
@@ -805,6 +806,7 @@ interface PagefindUIOptions {
   showSubResults?: boolean;
   showImages?: boolean;
   bundlePath?: string;
+  baseUrl?: string;
   processTerm?: (term: string) => string;
 }
 
@@ -829,10 +831,14 @@ function initSearch(): void {
   if (!mount) return;
 
   if (typeof window.PagefindUI === 'function') {
+    const bundlePath = mount.dataset.bundlePath || withBase('/pagefind/');
+    const baseUrl = mount.dataset.baseUrl || withBase('/');
     new window.PagefindUI({
       element: '#search',
       showSubResults: true,
       showImages: false,
+      bundlePath,
+      baseUrl,
       processTerm: normalizeSearchTerm,
     });
     return;

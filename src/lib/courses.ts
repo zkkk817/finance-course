@@ -5,6 +5,7 @@ import {
   type CourseCatalog,
   type Priority,
 } from './catalog-core.mjs';
+import { withBase } from './site';
 
 export type Course = CollectionEntry<'courses'>;
 
@@ -68,12 +69,12 @@ export interface CatalogData {
 let cachedCatalogData: Promise<CatalogData> | undefined;
 
 export function moduleUrl(slug: string): string {
-  return `/modules/${slug}/`;
+  return withBase(`/modules/${slug}/`);
 }
 
 export function courseUrl(course: Course | { entryId: string }): string {
   const entryId = 'entryId' in course ? course.entryId : course.id;
-  return `/courses/${entryId}/`;
+  return withBase(`/courses/${entryId}/`);
 }
 
 export function isPlaceholder(course: Course): boolean {
